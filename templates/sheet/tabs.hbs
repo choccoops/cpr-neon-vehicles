@@ -1,0 +1,5 @@
+<nav class="nveh-tabs tabs" role="tablist" aria-label="{{localize "NEONVEHICLES.Tab.Label"}}">
+  {{#each tabs}}
+  <a class="nveh-tab {{cssClass}}" role="tab" tabindex="0" data-action="tab" data-group="{{group}}" data-tab="{{id}}" aria-selected="{{#if active}}true{{else}}false{{/if}}"><i class="{{icon}}" aria-hidden="true"></i> <span>{{label}}</span></a>
+  {{/each}}
+</nav>

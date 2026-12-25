@@ -1,0 +1,182 @@
+/* Neon Vehicles. Everything is scoped under .neon-vehicles (our windows) or a class starting nveh-. */
+@font-face {
+  font-family: "Neon Vehicles Tektur";
+  src: url("../fonts/Tektur-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.neon-vehicles {
+  --nveh-bg: #07070b;
+  --nveh-bg-2: #0d0d15;
+  --nveh-bg-3: #14141f;
+  --nveh-line: #36364f;
+  --nveh-text: #d8dbec;
+  --nveh-dim: #9196b4;
+  --nveh-pink: #ff2a6d;
+  --nveh-cyan: #05d9e8;
+  --nveh-yellow: #f3e600;
+  --nveh-display: "Neon Vehicles Tektur", "Signika", sans-serif;
+  --nveh-notch: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  --nveh-notch-sm: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+/* The window is black chrome in both of Foundry's themes. */
+.application.neon-vehicles {
+  background: var(--nveh-bg);
+  color: var(--nveh-text);
+  border: 1px solid var(--nveh-line);
+  --color-text-primary: var(--nveh-text);
+  --color-text-secondary: var(--nveh-dim);
+}
+.application.nveh-sheet { min-width: 560px; }
+.application.neon-vehicles > .window-header,
+.application.neon-vehicles .window-header {
+  background: var(--nveh-bg-2);
+  color: var(--nveh-cyan);
+  border-bottom: 1px solid var(--nveh-pink);
+  font-family: var(--nveh-display);
+}
+.application.neon-vehicles .window-content {
+  background: var(--nveh-bg);
+  color: var(--nveh-text);
+  scrollbar-width: thin;
+  scrollbar-color: var(--nveh-pink) transparent;
+}
+.application.nveh-sheet .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ---------- Pieces ---------- */
+.neon-vehicles h2, .neon-vehicles h3 { margin: 0; border: 0; color: var(--nveh-text); font-family: var(--nveh-display); }
+.neon-vehicles p { margin: 0; }
+.neon-vehicles a { color: var(--nveh-text); }
+.neon-vehicles a:hover { color: var(--nveh-cyan); text-shadow: none; }
+.neon-vehicles .nveh-dim { color: var(--nveh-dim); }
+.neon-vehicles .nveh-warn { color: var(--nveh-yellow); }
+.neon-vehicles .nveh-spacer { flex: 1; }
+.neon-vehicles .nveh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.neon-vehicles .nveh-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.neon-vehicles .nveh-kicker { margin-top: 10px; color: var(--nveh-cyan); font-size: 13px; }
+.neon-vehicles .nveh-kicker::before { content: "// "; color: var(--nveh-pink); }
+.neon-vehicles .nveh-label { color: var(--nveh-dim); font-family: var(--nveh-display); font-size: 11px; }
+.neon-vehicles .nveh-count { color: var(--nveh-cyan); font-family: var(--nveh-display); font-size: 12px; }
+.neon-vehicles .nveh-tag { padding: 1px 7px; background: var(--nveh-bg-3); border-left: 2px solid var(--nveh-cyan); font-size: 11px; }
+.neon-vehicles .nveh-tag.nveh-warn { border-left-color: var(--nveh-yellow); }
+.neon-vehicles .nveh-note { padding: 6px 10px; background: var(--nveh-bg-3); border-left: 3px solid var(--nveh-pink); }
+.neon-vehicles .nveh-list { margin: 4px 0; padding-left: 18px; }
+
+.neon-vehicles input:not([type="checkbox"]), .neon-vehicles select {
+  width: auto;
+  max-width: 100%;
+  height: 26px;
+  background: var(--nveh-bg-3);
+  color: var(--nveh-text);
+  border: 1px solid var(--nveh-line);
+  border-radius: 0;
+}
+.neon-vehicles option { background: var(--nveh-bg-3); color: var(--nveh-text); }
+.neon-vehicles .nveh-btn, .neon-vehicles .nveh-chip, .neon-vehicles .nveh-icon-btn, .nveh-card .nveh-btn, .nveh-dialog .form-footer button {
+  width: auto;
+  height: auto;
+  min-height: 24px;
+  margin: 0;
+  padding: 3px 10px;
+  background: var(--nveh-bg-3, #14141f);
+  color: var(--nveh-text, #d8dbec);
+  border: 1px solid var(--nveh-line, #36364f);
+  border-radius: 0;
+  clip-path: var(--nveh-notch-sm, none);
+  font-family: var(--nveh-display, inherit);
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.neon-vehicles .nveh-icon-btn { min-width: 26px; padding: 3px 6px; }
+.neon-vehicles .nveh-icon-btn i { margin: 0; }
+.neon-vehicles .nveh-chip { min-height: 20px; padding: 1px 8px; font-size: 11px; }
+.neon-vehicles .nveh-btn:hover:not(:disabled), .neon-vehicles .nveh-icon-btn:hover:not(:disabled), .neon-vehicles .nveh-chip:hover:not(:disabled) { color: var(--nveh-cyan); border-color: var(--nveh-cyan); box-shadow: none; }
+.neon-vehicles .nveh-go { background: var(--nveh-pink); color: #07070b; border-color: var(--nveh-pink); }
+.neon-vehicles .nveh-chip.active { background: var(--nveh-cyan); color: #07070b; text-decoration: underline; }
+.neon-vehicles button:disabled { opacity: 0.45; cursor: not-allowed; }
+/* The notch would cut an outline off, so focus is drawn inside. */
+.neon-vehicles :is(button, a, input, select, img):focus-visible { outline: 2px solid var(--nveh-yellow); outline-offset: -2px; box-shadow: none; }
+
+.neon-vehicles .nveh-bar { display: inline-block; width: 100%; min-width: 60px; height: 5px; background: var(--nveh-line); }
+.neon-vehicles .nveh-bar > span { display: block; height: 100%; background: var(--nveh-cyan); transition: width 200ms ease-out; }
+.neon-vehicles .nveh-level-major .nveh-bar > span, .neon-vehicles .nveh-weight-heavy .nveh-bar > span { background: var(--nveh-yellow); }
+.neon-vehicles .nveh-level-destroyed .nveh-bar, .neon-vehicles .nveh-weight-over .nveh-bar > span { background: var(--nveh-pink); }
+
+/* ---------- Header and tabs ---------- */
+.neon-vehicles .nveh-header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 14px; padding: 10px 14px; background: linear-gradient(180deg, var(--nveh-bg-2), var(--nveh-bg)); }
+.neon-vehicles .nveh-portrait { width: 72px; height: 72px; object-fit: cover; border: 1px solid var(--nveh-line); clip-path: var(--nveh-notch); }
+.neon-vehicles .nveh-title { flex: 1 1 180px; min-width: 0; }
+.neon-vehicles .nveh-name { width: 100%; font-family: var(--nveh-display); font-size: 20px; }
+.neon-vehicles input.nveh-name { height: 30px; background: transparent; border-width: 0 0 1px; }
+.neon-vehicles .nveh-sub { color: var(--nveh-dim); font-size: 13px; }
+.neon-vehicles .nveh-stats { display: flex; gap: 8px; }
+.neon-vehicles .nveh-stat { display: flex; flex-direction: column; gap: 2px; min-width: 66px; padding: 5px 8px; background: var(--nveh-bg-3); clip-path: var(--nveh-notch); }
+.neon-vehicles .nveh-value { display: flex; align-items: center; gap: 3px; font-family: var(--nveh-display); font-size: 17px; }
+.neon-vehicles .nveh-value input { width: 44px; font-family: inherit; font-size: 15px; text-align: center; }
+.neon-vehicles .nveh-state { font-size: 11px; color: var(--nveh-dim); }
+.neon-vehicles .nveh-acting { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.neon-vehicles .nveh-header .nveh-note { width: 100%; }
+.neon-vehicles .nveh-tabs { display: flex; flex-wrap: wrap; flex: 0 0 auto; gap: 2px; padding: 0 14px; border-bottom: 1px solid var(--nveh-line); }
+.neon-vehicles .nveh-tab { padding: 6px 10px; color: var(--nveh-dim); font-family: var(--nveh-display); font-size: 12px; border-bottom: 2px solid transparent; }
+.neon-vehicles .nveh-tab.active { color: var(--nveh-cyan); border-bottom-color: var(--nveh-pink); text-shadow: none; }
+.neon-vehicles .nveh-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 14px 16px; }
+.neon-vehicles .nveh-panel.tab:not(.active) { display: none; }
+.neon-vehicles .nveh-panel.active { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Seats ---------- */
+.neon-vehicles .nveh-seat { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: var(--nveh-bg-2); border-left: 3px solid var(--nveh-line); }
+.neon-vehicles .nveh-seat.nveh-mine { border-left-color: var(--nveh-cyan); }
+.neon-vehicles .nveh-seat.nveh-over { border-left-color: var(--nveh-yellow); }
+.neon-vehicles .nveh-target { outline: 2px dashed var(--nveh-cyan); outline-offset: -2px; }
+.neon-vehicles .nveh-seat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.neon-vehicles .nveh-seat-head h3 { font-size: 15px; }
+.neon-vehicles [draggable="true"] { cursor: grab; }
+.neon-vehicles .nveh-people { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.neon-vehicles .nveh-person { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 3px 8px 3px 3px; background: var(--nveh-bg-3); }
+.neon-vehicles .nveh-person > div { display: flex; flex-direction: column; min-width: 70px; font-size: 13px; }
+.neon-vehicles .nveh-acting-now { box-shadow: inset 0 -2px 0 var(--nveh-cyan); }
+.neon-vehicles .nveh-free { padding: 3px 10px; background: transparent; border: 1px dashed var(--nveh-line); }
+.neon-vehicles .nveh-face { width: 34px; height: 34px; object-fit: cover; border: 0; }
+
+/* ---------- Items ---------- */
+.neon-vehicles .nveh-gun, .neon-vehicles .nveh-item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 8px; background: var(--nveh-bg-3); }
+.neon-vehicles .nveh-on { border-left: 2px solid var(--nveh-cyan); }
+.neon-vehicles .nveh-empty b { color: var(--nveh-yellow); }
+.neon-vehicles .nveh-icon { flex: 0 0 28px; width: 28px; height: 28px; object-fit: contain; border: 0; }
+.neon-vehicles .nveh-gun-text { display: flex; flex-direction: column; flex: 1 1 170px; min-width: 0; font-size: 13px; }
+.neon-vehicles .nveh-gun-text .nveh-dim, .neon-vehicles .nveh-text { font-size: 12px; }
+.neon-vehicles .nveh-gun-buttons, .neon-vehicles .nveh-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.neon-vehicles input.nveh-amount { width: 64px; }
+.neon-vehicles .nveh-item > .nveh-bar { width: 90px; }
+.neon-vehicles .nveh-zone { display: flex; flex-direction: column; gap: 6px; }
+.neon-vehicles .nveh-table { margin: 0; background: var(--nveh-bg-2); color: var(--nveh-text); border: 1px solid var(--nveh-line); }
+.neon-vehicles .nveh-table thead { background: var(--nveh-bg-3); color: var(--nveh-dim); }
+.neon-vehicles .nveh-table tbody tr { background: transparent; }
+
+/* ---------- Forms ---------- */
+.neon-vehicles .nveh-form { display: flex; flex-direction: column; gap: 8px; }
+.neon-vehicles .nveh-form > label:not(.nveh-check), .neon-vehicles .nveh-field { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 8px; }
+.neon-vehicles .nveh-form > label > :is(input:not([type="checkbox"]), select) { width: 100%; }
+.neon-vehicles .nveh-form fieldset { border: 1px solid var(--nveh-line); }
+.neon-vehicles .nveh-check { display: flex; align-items: center; gap: 6px; }
+.neon-vehicles .nveh-scroll { max-height: 70vh; overflow-y: auto; padding: 4px; }
+.neon-vehicles .nveh-entry { padding: 6px 8px; background: var(--nveh-bg-2); }
+.neon-vehicles .nveh-blank, .neon-vehicles .nveh-limited { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px; text-align: center; }
+.neon-vehicles prose-mirror { min-height: 120px; color: var(--nveh-text); }
+
+/* ---------- Outside our windows ---------- */
+.nveh-line { margin: 4px 0 0; font-size: 12px; opacity: 0.85; }
+.nveh-new { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-vehicles * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "cpr-neon-vehicles",
+  "private": true,
+  "type": "module",
+  "description": "Test tooling for the Neon Vehicles Foundry VTT module. Not needed to use the module.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "devDependencies": {
+    "handlebars": "^4.7.10"
+  }
+}

@@ -1,0 +1,50 @@
+<section class="nveh-panel tab {{tab.cssClass}}" data-tab="condition" data-group="primary" role="tabpanel" data-drop="stow">
+  {{#unless blank}}
+  <h3 class="nveh-kicker">{{pool}}</h3>
+  <p class="nveh-level-{{level}}"><b>{{sdp.value}}/{{sdp.max}}</b> · {{levelLabel}} · {{localize "NEONVEHICLES.Sp"}} {{sp.value}}/{{sp.max}}</p>
+  {{#if destroyed}}<p class="nveh-note nveh-warn">{{#if suit}}{{localize "NEONVEHICLES.Condition.SuitDown"}}{{else}}{{localize "NEONVEHICLES.Condition.Down"}}{{/if}}</p>{{/if}}
+
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Repair.Title"}}</h3>
+  {{#if repair.needed}}
+  <table class="nveh-table"><thead><tr><th>{{localize "NEONVEHICLES.Repair.Skill"}}</th><th>{{localize "NEONVEHICLES.Repair.Dv"}}</th><th>{{localize "NEONVEHICLES.Repair.TimeHead"}}</th>{{#if repair.cost}}<th>{{localize "NEONVEHICLES.Repair.Shop"}}</th>{{/if}}</tr></thead>
+    <tbody><tr><td>{{#if repair.skill}}{{repair.skill}}{{else}}{{localize "NEONVEHICLES.Repair.NoSkill"}}{{/if}}</td><td>{{repair.dv}}</td><td>{{repair.time}}</td>{{#if repair.cost}}<td>{{localize "NEONVEHICLES.Repair.Cost" n=repair.cost}}</td>{{/if}}</tr></tbody></table>
+  {{else}}<p class="nveh-dim">{{localize "NEONVEHICLES.Repair.None"}}</p>{{/if}}
+  <div class="nveh-row">
+    {{#if repair.needed}}{{#if repair.skillId}}<button type="button" class="nveh-btn" data-action="repairRoll" {{#if repair.off}}disabled data-tooltip="{{localize "NEONVEHICLES.Repair.Who"}}"{{/if}}><i class="fa-solid fa-wrench" aria-hidden="true"></i> {{localize "NEONVEHICLES.Action.RepairRoll"}}{{#unless repair.off}} <b>{{repair.base}}</b>{{/unless}}</button>{{/if}}{{/if}}
+    {{#if isGM}}<button type="button" class="nveh-btn" data-action="repairAll">{{localize "NEONVEHICLES.Action.RepairAll"}}</button>{{/if}}
+  </div>
+
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Glass.Title"}}</h3>
+  {{#each glass}}
+  <div class="nveh-item"><span class="nveh-gun-text">{{name}}</span>
+    {{#if fitted}}<span class="nveh-tag{{#if broken}} nveh-warn{{/if}}"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{hp}}/{{max}}{{#if broken}} {{localize "NEONVEHICLES.Glass.Broken"}}{{/if}}</span>
+    <span class="nveh-bar" role="img" aria-label="{{hp}}/{{max}}"><span style="width: {{pct}}%"></span></span>{{/if}}
+    <span class="nveh-spacer"></span>
+    {{#if @root.setup}}<label><span class="nveh-sr">{{localize "NEONVEHICLES.Glass.Size" seat=name}}</span><select name="nveh-glass-{{id}}" data-field="glassSize" data-seat="{{id}}">{{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    {{#if fitted}}<input type="number" min="1" class="nveh-amount" name="nveh-glassmax-{{id}}" data-field="glassMax" data-seat="{{id}}" value="{{max}}" aria-label="{{localize "NEONVEHICLES.Glass.Max" seat=name}}">{{/if}}{{/if}}
+    {{#if can}}<button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="damage">{{localize "NEONVEHICLES.Action.GlassDamage"}}</button>
+    <button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="repair">{{localize "NEONVEHICLES.Action.GlassRepair"}}</button>{{/if}}
+  </div>{{/each}}
+  <p class="nveh-dim">{{localize "NEONVEHICLES.Glass.Rule"}}</p>
+
+  {{#if weak}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Weak.Title"}}</h3>
+  <p>{{localize "NEONVEHICLES.Weak.Rule"}}</p>
+  {{#each covers}}<p class="nveh-note">{{localize "NEONVEHICLES.Weak.Covered" item=this}}</p>{{/each}}
+  {{/if}}
+  {{#if suit}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Suit.Title"}}</h3>
+  <button type="button" class="nveh-btn nveh-go" data-action="suitCritical" {{#unless anyone}}disabled{{/unless}}><i class="fa-solid fa-heart-crack" aria-hidden="true"></i> {{localize "NEONVEHICLES.Action.SuitCritical"}}</button>
+  <ul class="nveh-list"><li>{{localize "NEONVEHICLES.Suit.Entering"}}</li><li>{{localize "NEONVEHICLES.Suit.Hands"}}</li><li>{{localize "NEONVEHICLES.Suit.Aimed"}}</li><li>{{localize "NEONVEHICLES.Suit.Hours"}}</li></ul>
+  {{/if}}
+  {{#if injuries.length}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Condition.Injuries"}}</h3>
+  {{#each injuries}}<div class="nveh-item"><img src="{{img}}" alt="" class="nveh-icon"><a data-action="openItem" data-item-id="{{id}}" tabindex="0" role="button">{{name}}</a><span class="nveh-spacer"></span>
+    {{#if @root.setup}}<button type="button" class="nveh-icon-btn" data-action="deleteItem" data-item-id="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.DeleteItem" item=name}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}</div>{{/each}}
+  {{/if}}
+  {{#if effects.length}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Condition.Effects"}}</h3>
+  {{#each effects}}<div class="nveh-item"><img src="{{img}}" alt="" class="nveh-icon"><a data-action="openEffect" data-effect-id="{{id}}" tabindex="0" role="button">{{name}}</a>{{#if disabled}}<span class="nveh-tag">{{localize "NEONVEHICLES.Condition.Off"}}</span>{{/if}}</div>{{/each}}
+  {{/if}}
+  {{/unless}}
+</section>

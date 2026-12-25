@@ -1,0 +1,12 @@
+<section class="nveh-panel tab {{tab.cssClass}}" data-tab="upgrades" data-group="primary" role="tabpanel" data-drop="stow">
+  {{#unless blank}}
+  {{#if hub}}<p class="nveh-note">{{localize "NEONVEHICLES.Upgrades.Hub"}}</p>{{else}}<p class="nveh-dim">{{localize "NEONVEHICLES.Upgrades.ByHand"}}</p>{{/if}}
+  {{#if chromeCount}}<p class="nveh-row"><span class="nveh-count">{{localize "NEONVEHICLES.Upgrades.Chrome" n=chromeCount.n max=chromeCount.max}}</span>{{#if chromeCount.over}}<span class="nveh-tag nveh-warn">{{localize "NEONVEHICLES.Upgrades.TooMany"}}</span>{{/if}}</p>{{/if}}
+  <div data-drop="mounted" class="nveh-zone">
+    <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Upgrades.Mounted"}}</h3>
+    {{#each fitted}}{{> "modules/cpr-neon-vehicles/templates/upgrade.hbs" setup=../setup}}{{else}}<p class="nveh-dim">{{localize "NEONVEHICLES.Upgrades.None"}}</p>{{/each}}
+  </div>
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Upgrades.Loose"}}</h3>
+  {{#each looseUpgrades}}{{> "modules/cpr-neon-vehicles/templates/upgrade.hbs" setup=../setup}}{{else}}<p class="nveh-dim">{{localize "NEONVEHICLES.Upgrades.NoLoose"}}</p>{{/each}}
+  {{/unless}}
+</section>

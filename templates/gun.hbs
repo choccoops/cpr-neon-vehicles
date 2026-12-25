@@ -1,0 +1,25 @@
+<div class="nveh-gun{{#if empty}} nveh-empty{{/if}}" data-item-id="{{id}}" data-drag="item" {{#if setup}}draggable="true"{{/if}}>
+  <img src="{{img}}" alt="" class="nveh-icon">
+  <div class="nveh-gun-text">
+    <a data-action="openItem" data-item-id="{{id}}" tabindex="0" role="button">{{name}}</a>
+    <span class="nveh-dim">{{damage}} · {{localize "NEONVEHICLES.Gun.Rof" n=rof}}{{#if ranged}} · <b>{{rounds}}/{{magazine}}</b>{{#if ammo}} {{ammo}}{{/if}}{{#if empty}} · {{localize "NEONVEHICLES.Gun.Empty"}}{{/if}}{{/if}}{{#if builtIn}} · {{localize "NEONVEHICLES.Gun.BuiltIn"}}{{/if}}{{#if seatName}} · {{seatName}}{{/if}}</span>
+  </div>
+  <div class="nveh-gun-buttons"{{#if why}} data-tooltip="{{why}}"{{/if}}>
+    <span class="nveh-modes" role="group" aria-label="{{localize "NEONVEHICLES.Gun.Mode"}}">
+      {{#each modes}}<button type="button" class="nveh-chip{{#if on}} active{{/if}}" data-action="setMode" data-item-id="{{../id}}" data-mode="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" {{#if ../off}}disabled{{/if}}>{{label}}</button>{{/each}}
+    </span>
+    <button type="button" class="nveh-btn nveh-go" data-action="fire" data-item-id="{{id}}" data-person="{{person}}" data-mode="{{mode}}" {{#if off}}disabled{{/if}}><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> {{localize "NEONVEHICLES.Action.Attack"}}</button>
+    <button type="button" class="nveh-btn" data-action="fire" data-item-id="{{id}}" data-person="{{person}}" data-mode="damage" {{#if off}}disabled{{/if}}><i class="fa-solid fa-burst" aria-hidden="true"></i> {{localize "NEONVEHICLES.Action.Damage"}}</button>
+    {{#if ranged}}
+    <button type="button" class="nveh-icon-btn" data-action="reload" data-item-id="{{id}}" data-person="{{person}}" {{#if off}}disabled{{/if}} aria-label="{{localize "NEONVEHICLES.Action.Reload"}}" data-tooltip="{{localize "NEONVEHICLES.Action.ReloadHint"}}"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
+    <button type="button" class="nveh-icon-btn" data-action="changeAmmo" data-item-id="{{id}}" data-person="{{person}}" {{#if off}}disabled{{/if}} aria-label="{{localize "NEONVEHICLES.Action.ChangeAmmo"}}" data-tooltip="{{localize "NEONVEHICLES.Action.ChangeAmmo"}}"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></button>
+    {{/if}}
+  </div>
+  {{#if setup}}{{#unless builtIn}}
+  <label class="nveh-mount"><span class="nveh-sr">{{localize "NEONVEHICLES.Gun.MountedTo"}}</span>
+    <select name="nveh-mount-{{id}}" data-field="mount" data-item-id="{{id}}" data-tooltip="{{localize "NEONVEHICLES.Gun.MountedTo"}}">
+      <option value="">{{localize "NEONVEHICLES.Gun.Stowed"}}</option>
+      {{#each seats}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+    </select></label>
+  {{/unless}}{{/if}}
+</div>

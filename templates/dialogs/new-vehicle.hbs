@@ -1,0 +1,6 @@
+<div class="nveh-form">
+  <label>{{localize "NEONVEHICLES.Field.Name"}}<input type="text" name="name" maxlength="80" placeholder="{{localize "NEONVEHICLES.New.Name"}}" autofocus></label>
+  <label>{{localize "NEONVEHICLES.New.Class"}}<select name="class">{{#each classes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{localize "NEONVEHICLES.New.ClassLine" name=label sdp=sdp move=move seats=seats}}</option>{{/each}}</select></label>
+  <label>{{localize "NEONVEHICLES.About.Kind"}}<select name="kind" disabled>{{#each kinds}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  <p class="nveh-dim">{{localize "NEONVEHICLES.New.Hint"}}</p>
+</div>

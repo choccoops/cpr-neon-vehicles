@@ -1,0 +1,29 @@
+<section class="nveh-panel tab {{tab.cssClass}}" data-tab="cargo" data-group="primary" role="tabpanel" data-drop="stow">
+  {{#unless blank}}
+  <div class="nveh-row nveh-tools">
+    <input type="search" name="nveh-search" data-field="search" value="{{search}}" placeholder="{{localize "NEONVEHICLES.Cargo.Search"}}" aria-label="{{localize "NEONVEHICLES.Cargo.Search"}}">
+    <span class="nveh-count">{{localize "NEONVEHICLES.Cargo.Count" n=cargoCount}}</span>
+    {{#if weight}}
+    <span class="nveh-weight nveh-weight-{{weight.status}}">{{localize "NEONVEHICLES.Weight.Load" current=weight.current max=weight.max}} · {{weight.label}}
+      <span class="nveh-bar" role="img" aria-label="{{weight.current}}/{{weight.max}}"><span style="width: {{weight.pct}}%"></span></span></span>
+    {{#if setup}}<label class="nveh-row">{{localize "NEONVEHICLES.Weight.Capacity"}} <input type="number" min="0" name="nveh-capacity" data-field="capacity" value="{{weight.max}}"></label>{{/if}}
+    {{/if}}
+  </div>
+  {{#unless canLoad}}<p class="nveh-dim">{{localize "NEONVEHICLES.Cargo.OwnersOnly"}}</p>{{/unless}}
+  {{#each cargo}}
+  <h3 class="nveh-kicker">{{label}}</h3>
+  {{#each items}}
+  <div class="nveh-item" data-item-id="{{id}}" data-drag="item" {{#if @root.canLoad}}draggable="true"{{/if}}>
+    <img src="{{img}}" alt="" class="nveh-icon"><a data-action="openItem" data-item-id="{{id}}" tabindex="0" role="button">{{name}}</a>
+    <span class="nveh-spacer"></span>
+    {{#if @root.canLoad}}
+    {{#if counted}}<input type="number" min="0" class="nveh-amount" name="nveh-amount-{{id}}" data-field="amount" data-item-id="{{id}}" value="{{amount}}" aria-label="{{localize "NEONVEHICLES.Cargo.Amount" item=name}}">{{/if}}
+    {{#if use}}<button type="button" class="nveh-btn" data-action="useItem" data-item-id="{{id}}">{{localize "NEONVEHICLES.Action.Use"}}</button>{{/if}}
+    {{#if stack}}<button type="button" class="nveh-icon-btn" data-action="splitItem" data-item-id="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.Split" item=name}}" data-tooltip="{{localize "NEONVEHICLES.Action.Split" item=name}}"><i class="fa-solid fa-scissors" aria-hidden="true"></i></button>{{/if}}
+    <button type="button" class="nveh-icon-btn" data-action="deleteItem" data-item-id="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.DeleteItem" item=name}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+    {{else}}<span>{{amount}}</span>{{/if}}
+  </div>
+  {{/each}}
+  {{else}}<p class="nveh-dim">{{#if noMatch}}{{localize "NEONVEHICLES.Cargo.NoMatch"}}{{else}}{{localize "NEONVEHICLES.Cargo.Empty"}}{{/if}}</p>{{/each}}
+  {{/unless}}
+</section>

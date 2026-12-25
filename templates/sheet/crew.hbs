@@ -1,0 +1,71 @@
+<section class="nveh-panel tab {{tab.cssClass}}" data-tab="crew" data-group="primary" role="tabpanel" data-drop="outside">
+  {{#if blank}}
+  <div class="nveh-blank">
+    <p>{{localize "NEONVEHICLES.Blank.Text"}}</p>
+    {{#if canAdopt}}<button type="button" class="nveh-btn nveh-go" data-action="adopt">{{localize "NEONVEHICLES.Blank.Adopt"}}</button>{{/if}}
+  </div>
+  {{else}}
+  {{#if setup}}
+  <div class="nveh-row nveh-tools">
+    <button type="button" class="nveh-btn" data-action="addSeat"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{localize "NEONVEHICLES.Action.AddSeat"}}</button>
+    {{#if isGM}}{{#if anyone}}<button type="button" class="nveh-btn" data-action="clearAll"><i class="fa-solid fa-person-walking-arrow-right" aria-hidden="true"></i> {{localize "NEONVEHICLES.Action.ClearAll"}}</button>{{/if}}{{/if}}
+  </div>
+  {{/if}}
+  {{#if isEmptyLayout}}<p class="nveh-dim">{{localize "NEONVEHICLES.Crew.NoSeats"}}</p>{{/if}}
+  {{#each seats}}
+  <article class="nveh-seat{{#if over}} nveh-over{{/if}}{{#if mine}} nveh-mine{{/if}}" data-seat="{{id}}" data-drop="seat">
+    <header class="nveh-seat-head" {{#if setup}}draggable="true" data-drag="seat" data-seat="{{id}}"{{/if}}>
+      <i class="{{icon}}" aria-hidden="true"></i>
+      <h3>{{name}}</h3>
+      {{#if count}}<span class="nveh-count">{{count}}</span>{{/if}}
+      {{#if over}}<span class="nveh-tag nveh-warn">{{localize "NEONVEHICLES.Crew.Over"}}</span>{{/if}}
+      {{#if drives}}<span class="nveh-tag">{{localize "NEONVEHICLES.Seat.Drives"}}</span>{{/if}}
+      {{#if fires}}<span class="nveh-tag">{{localize "NEONVEHICLES.Seat.Fires"}}</span>{{/if}}
+      {{#if glassText}}<span class="nveh-tag{{#if glassBroken}} nveh-warn{{/if}}" data-tooltip="{{localize "NEONVEHICLES.Glass.Hint"}}"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> {{localize "NEONVEHICLES.Glass.Label"}} {{glassText}}{{#if glassBroken}} {{localize "NEONVEHICLES.Glass.Broken"}}{{/if}}</span>{{/if}}
+      <span class="nveh-spacer"></span>
+      {{#if setup}}
+      <button type="button" class="nveh-icon-btn" data-action="moveSeat" data-seat="{{id}}" data-by="-1" {{#if first}}disabled{{/if}} aria-label="{{localize "NEONVEHICLES.Action.SeatUp" seat=name}}"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+      <button type="button" class="nveh-icon-btn" data-action="moveSeat" data-seat="{{id}}" data-by="1" {{#if last}}disabled{{/if}} aria-label="{{localize "NEONVEHICLES.Action.SeatDown" seat=name}}"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+      <button type="button" class="nveh-icon-btn" data-action="editSeat" data-seat="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.EditSeat" seat=name}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+      <button type="button" class="nveh-icon-btn" data-action="copySeat" data-seat="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.CopySeat" seat=name}}"><i class="fa-solid fa-copy" aria-hidden="true"></i></button>
+      {{#if ../isGM}}<button type="button" class="nveh-icon-btn" data-action="saveTemplate" data-seat="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.SaveTemplate" seat=name}}" data-tooltip="{{localize "NEONVEHICLES.Action.SaveTemplate" seat=name}}"><i class="fa-solid fa-bookmark" aria-hidden="true"></i></button>
+      {{#if crew.length}}<button type="button" class="nveh-icon-btn" data-action="clearSeat" data-seat="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.ClearSeat" seat=name}}" data-tooltip="{{localize "NEONVEHICLES.Action.ClearSeat" seat=name}}"><i class="fa-solid fa-user-slash" aria-hidden="true"></i></button>{{/if}}{{/if}}
+      <button type="button" class="nveh-icon-btn" data-action="deleteSeat" data-seat="{{id}}" aria-label="{{localize "NEONVEHICLES.Action.DeleteSeat" seat=name}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+      {{/if}}
+    </header>
+    <div class="nveh-people">
+      {{#if hidden}}<p class="nveh-dim">{{localize "NEONVEHICLES.Crew.Hidden"}}</p>{{else}}
+      {{#each people}}
+      <div class="nveh-person{{#if acting}} nveh-acting-now{{/if}}{{#if gone}} nveh-warn{{/if}}" {{#if canDrag}}draggable="true" data-drag="crew" data-uuid="{{uuid}}"{{/if}}>
+        <img src="{{img}}" alt="" class="nveh-face">
+        <div>
+          {{#if open}}<a data-action="openPerson" data-uuid="{{uuid}}" tabindex="0" role="button">{{name}}</a>{{else}}<span>{{name}}</span>{{/if}}
+          <span class="nveh-dim">{{#if driver}}{{localize "NEONVEHICLES.Crew.Driving"}}{{/if}}{{#if acting}} {{localize "NEONVEHICLES.Crew.Acting"}}{{/if}}</span>
+          {{#if hp}}<span class="nveh-bar" role="img" aria-label="{{localize "NEONVEHICLES.Hp"}} {{hp.value}}/{{hp.max}}" data-tooltip="{{hp.value}}/{{hp.max}}"><span style="width: {{hp.pct}}%"></span></span>{{/if}}
+        </div>
+        {{#if canLeave}}<button type="button" class="nveh-btn" data-action="getOut" data-uuid="{{uuid}}" data-tooltip="{{localize "NEONVEHICLES.Action.GetOutHint"}}">{{localize "NEONVEHICLES.Action.GetOut"}}</button>{{/if}}
+      </div>
+      {{/each}}
+      {{#each emptyPlaces}}<div class="nveh-person nveh-free"><span class="nveh-dim">{{localize "NEONVEHICLES.Crew.Free"}}</span></div>{{/each}}
+      {{/if}}
+      {{#if canTake}}
+      <span class="nveh-row">
+        <button type="button" class="nveh-btn" data-action="takeSeat" data-seat="{{id}}" data-tooltip="{{localize "NEONVEHICLES.Action.TakeSeatHint"}}">{{localize "NEONVEHICLES.Action.TakeSeat"}}</button>
+        <button type="button" class="nveh-btn" data-action="seatSelected" data-seat="{{id}}">{{localize "NEONVEHICLES.Action.SeatSelected"}}</button>
+      </span>
+      {{/if}}
+    </div>
+    {{#if changes.length}}<p class="nveh-row nveh-changes">{{#each changes}}<span class="nveh-tag">{{this}}</span>{{/each}}</p>{{/if}}
+    {{#if skillsRow.length}}<div class="nveh-row nveh-skills">
+      {{#each skillsRow}}<button type="button" class="nveh-btn" data-action="skill" data-skill="{{name}}" data-person="{{person}}" {{#if off}}disabled{{/if}} {{#if why}}data-tooltip="{{why}}"{{/if}}>{{label}}{{#unless off}} <b>{{base}}</b>{{/unless}}</button>{{/each}}
+    </div>{{/if}}
+    {{#each gunRows}}{{> "modules/cpr-neon-vehicles/templates/gun.hbs"}}{{/each}}
+    {{#if canGlass}}<div class="nveh-row nveh-glass">
+      <span class="nveh-label">{{localize "NEONVEHICLES.Glass.Label"}}</span>
+      <button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="damage">{{localize "NEONVEHICLES.Action.GlassDamage"}}</button>
+      <button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="repair">{{localize "NEONVEHICLES.Action.GlassRepair"}}</button>
+    </div>{{/if}}
+  </article>
+  {{/each}}
+  {{/if}}
+</section>

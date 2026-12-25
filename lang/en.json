@@ -1,0 +1,134 @@
+{
+  "NEONVEHICLES": {
+    "Sheet": "Neon Vehicles: vehicle",
+    "Sdp": "SDP",
+    "Hp": "HP",
+    "Sp": "SP",
+    "HeadSp": "Head SP",
+    "Move": "MOVE",
+    "Someone": "Someone",
+    "Kind": { "land": "Land vehicle", "sea": "Sea vehicle", "air": "Air vehicle", "bike": "Pedal bike", "suit": "ACPA suit", "mount": "Mount", "other": "Other" },
+    "SeatKind": { "driver": "Driver", "copilot": "Co-pilot", "gunner": "Gunner", "passenger": "Passenger", "cabin": "Cabin", "suit": "Suit pilot", "rider": "Rider", "custom": "Custom" },
+    "Class": {
+      "bicycle": "Bicycle", "roadbike": "Roadbike", "superbike": "Superbike", "compactGroundcar": "Compact groundcar",
+      "highPerformanceGroundcar": "High performance groundcar", "superGroundcar": "Super groundcar", "jetski": "Jetski", "speedboat": "Speedboat",
+      "cabinCruiser": "Cabin cruiser", "yacht": "Yacht", "gyrocopter": "Gyrocopter", "helicopter": "Helicopter", "av4": "AV-4", "av9": "AV-9",
+      "aerozep": "Aerozep", "acpa": "ACPA", "custom": "Custom"
+    },
+    "Level": { "ok": "No damage", "minor": "Minor damage", "major": "Major damage", "majorSuit": "Below half", "destroyed": "Destroyed" },
+    "Mode": { "attack": "Single", "aimed": "Aimed", "autofire": "Autofire", "suppressive": "Suppressive" },
+    "How": { "add": "add", "set": "set to", "atLeast": "at least", "setShort": "= {value}", "atLeastShort": "at least {value}" },
+    "Link": { "none": "Not linked", "crewFromVehicle": "Crew uses the vehicle's MOVE", "vehicleFromCrew": "Vehicle uses the crew's MOVE", "ref": "Vehicle uses the crew's REF" },
+    "Tab": { "Label": "Sections of the vehicle sheet", "Crew": "Crew", "Pilot": "Pilot", "crew": "Crew", "weapons": "Weapons", "cargo": "Cargo", "upgrades": "Upgrades", "condition": "Condition", "about": "About" },
+    "Header": {
+      "Driver": "{name} is driving", "NoDriver": "Nobody is driving", "Locked": "Crew locked", "ActingAs": "Acting as", "FirstInSeat": "First person in each seat",
+      "NotAboard": "None of your people are aboard", "OnLoan": "Your access comes from your seat. You can work your own place, its guns and the cargo; it all goes back when you get out."
+    },
+    "Blank": { "Kicker": "Not a vehicle yet", "Text": "This actor has no seats. Making it a vehicle gives it a Driver's Seat to start from.", "Adopt": "Make it a vehicle" },
+    "Field": {
+      "Name": "Name", "PoolNow": "{pool} now", "PoolMax": "{pool} maximum", "TypedHint": "Type a number, or a change such as -12 or +5",
+      "Changed": "An effect changes this. The stored value is {stored}, and that is what you edit.", "Stored": "stored {stored}"
+    },
+    "Action": {
+      "Ok": "OK", "Save": "Save", "Cancel": "Cancel", "Portrait": "Change the portrait", "Center": "Center on vehicle", "AddSeat": "Add a seat", "ClearAll": "Everyone out",
+      "SeatUp": "Move {seat} up", "SeatDown": "Move {seat} down", "EditSeat": "Edit {seat}", "CopySeat": "Copy {seat}", "SaveTemplate": "Save {seat} as a template",
+      "ClearSeat": "Clear {seat}", "DeleteSeat": "Delete {seat}", "TakeSeat": "Take this seat", "TakeSeatHint": "Getting in is an Action", "SeatSelected": "Seat selected tokens",
+      "GetOut": "Get out", "GetOutHint": "Getting out is part of moving", "Attack": "Attack", "Damage": "Damage", "Reload": "Reload", "ReloadHint": "Reload from the vehicle's cargo",
+      "ChangeAmmo": "Change ammo", "GlassDamage": "Damage glass", "GlassRepair": "Repair glass", "Fit": "Fit", "Stow": "Stow", "Ablate": "Ablate {item} by 1", "Restore": "Restore 1 SP of {item}",
+      "Split": "Split {item}", "Use": "Use", "DeleteItem": "Delete {item}", "RepairRoll": "Roll the repair", "RepairAll": "Repair everything", "SuitCritical": "Critical: 5 HP to the pilot",
+      "Release": "Stop being a vehicle"
+    },
+    "Seat": {
+      "Drives": "Drives", "Fires": "Fires", "Copy": "{name} (copy)", "DeleteText": "Delete {name}?", "DeletePeople": "These people get out: {names}.", "DeleteGuns": "These guns come off the seat and stay aboard: {names}."
+    },
+    "Crew": {
+      "NoSeats": "No seats yet.", "Over": "Over capacity", "Driving": "Driving", "Acting": "Acting", "Free": "Free place", "Gone": "No longer exists", "Hidden": "You can't see who is in here.",
+      "OutText": "{person} gets out?", "ClearText": "Everyone here gets out, and any access their seats lent goes back."
+    },
+    "Gun": { "Rof": "ROF {n}", "Empty": "empty", "BuiltIn": "built in", "Mode": "Fire mode", "MountedTo": "Mounted to", "Stowed": "Stowed" },
+    "Weapons": {
+      "Mounted": "Mounted guns", "Stowed": "Stowed weapons", "None": "No gun is mounted. Drag a weapon to a seat that fires, or pick a seat from its menu.",
+      "DriverFires": "No other seat here fires, so guns on the weapon mount go to {seat} and the driver fires them.",
+      "TooMany": "A suit carries up to 6 onboard weapons.", "ReloadRule": "A mount's gun is reloaded by its passenger, and some can't be reloaded while moving."
+    },
+    "Plating": { "Title": "Plating", "Fitted": "Fitted", "None": "No armor aboard." },
+    "Cargo": {
+      "Search": "Search the cargo", "Count": "{n} items", "Amount": "How many {item}", "OwnersOnly": "Only owners of the vehicle can load and unload it.", "NoMatch": "Nothing aboard by that name.",
+      "Empty": "Nothing aboard. Drop items here.", "DeleteText": "Delete {item} for good?", "SplitText": "How many of the {n} go on a new stack?"
+    },
+    "Weight": { "Load": "{current} of {max}", "Capacity": "Capacity", "ok": "Fine", "heavy": "Heavy", "over": "Over the limit" },
+    "Upgrades": {
+      "Hub": "Neon Hub applies what upgrades do to this vehicle when you mount them.", "ByHand": "Mounting an upgrade changes no numbers by itself. Set SDP, SP and seats by hand.",
+      "Chrome": "{n} of {max} pieces of cyberware", "TooMany": "More than a suit carries", "Mounted": "Mounted", "Loose": "Loose", "None": "Nothing mounted.", "NoLoose": "No loose upgrades aboard.",
+      "Slots": "{used} of {max} slots used", "Installed": "Installed", "MountedSwitch": "Mounted"
+    },
+    "Glass": {
+      "Label": "Glass", "Title": "Bulletproof glass", "Hint": "Bulletproof glass: HP now and at most", "Broken": "broken", "off": "None", "thin": "Thin (15 HP)", "thick": "Thick (30 HP)", "custom": "Custom",
+      "Size": "Glass at {seat}", "Max": "Most HP of the glass at {seat}", "Rule": "Glass has no SP. One hit never carries through it to the person, and at 0 HP it gives no cover.", "Amount": "{seat}: {hp} of {max} HP. By how much?"
+    },
+    "Condition": { "Down": "It won't move, and it gives no cover.", "SuitDown": "It protects nobody and its onboard guns are off. The pilot can leave.", "Injuries": "Critical Injuries", "Effects": "Effects", "Off": "off" },
+    "Repair": {
+      "Title": "Repairs", "Skill": "Skill", "Dv": "DV", "TimeHead": "Time", "Shop": "At a shop", "Cost": "{n}eb", "None": "Nothing to repair.", "NoSkill": "None by the rules", "Who": "Someone aboard with the Skill has to roll this",
+      "Time": { "hours3": "3 hours", "hours4": "4 hours", "day": "1 day", "week": "1 week" },
+      "Success": "{person} repairs {vehicle}: {total} against DV {dv}. It takes {time}.", "Failure": "{person} fails to repair {vehicle}: {total} against DV {dv}.",
+      "AllText": "Restore {vehicle}'s SDP, fitted plating and glass in full? Time isn't advanced."
+    },
+    "Weak": { "Title": "Weak points", "Rule": "An Aimed Shot (-8) at tires, engine or fuel doubles the damage that gets through SP.", "Covered": "Can't be aimed at where {item} covers it." },
+    "Suit": {
+      "Title": "In the suit", "Entering": "Getting in and getting out are Actions.", "Hands": "Two-handed weapons can be used in one hand, except bows.", "Aimed": "No Aimed Shots can be made at it, and it can't be disarmed.",
+      "Hours": "Past 4 hours a day: -1 to all Checks.", "Damage": "{person} loses {n} HP. SP doesn't help.", "NoDamage": "{person} is a full-body conversion and loses nothing."
+    },
+    "About": {
+      "Model": "Model", "Kind": "Kind", "Speed": "Speed", "Description": "Description", "Notes": "Notes", "NotesHint": "Anyone who can see this sheet can read these notes. Keep secrets in a journal.",
+      "Lock": "Lock the crew: only the GM changes who is aboard", "Always": "Players may board without asking", "ReleaseText": "Everyone in {vehicle} gets out, access goes back, and its seats are gone. Items stay."
+    },
+    "Editor": {
+      "New": "New seat on {vehicle}", "Title": "{seat} on {vehicle}", "Template": "Start from", "NoTemplate": "No template", "Kind": "Kind of seat", "Places": "Places", "May": "Whoever sits here",
+      "Drives": "Can be at the wheel", "Fires": "Can fire guns mounted here", "MovesToken": "Can move the vehicle's token", "Skills": "Skills, with commas between", "Stats": "Stat changes while seated",
+      "Stat": "Stat", "How": "How it changes", "Value": "Number", "RemoveRow": "Remove this change", "AddRow": "Add a change", "Move": "MOVE link", "GlassMax": "Custom glass HP"
+    },
+    "New": { "Button": "New vehicle", "Title": "New vehicle", "Name": "New vehicle", "Class": "Class", "ClassLine": "{name}: SDP {sdp}, MOVE {move}, seats {seats}", "Hint": "Everything can be changed on its sheet.", "Create": "Create" },
+    "GetIn": { "Button": "Get in…", "Title": "Get in {vehicle}", "Who": "Who gets in?", "Seat": "Which seat? Getting in is an Action.", "NoOne": "Select a token or set a character of yours first.", "Select": "Select the tokens to seat first." },
+    "Overfill": { "Title": "The seat is full", "Text": "Put {person} in anyway? The seat will show as over capacity." },
+    "Ask": { "Title": "Someone wants to get in", "Text": "{user} asks: may {person} get in {vehicle}?", "TextSeat": "{user} asks: may {person} get in {vehicle} ({seat})?", "allow": "Allow", "always": "Always allow for this vehicle", "refuse": "Refuse" },
+    "Chat": { "In": "{person} gets in {vehicle} ({seat}).", "Out": "{person} gets out of {vehicle}.", "Moved": "{person} moves to {seat} in {vehicle}." },
+    "Card": { "Line": "{vehicle}, {seat}" },
+    "Effect": { "Lent": "From the crew", "Hint": "Put on by Neon Vehicles. Change the seat on the vehicle's sheet instead: this comes back when edited or deleted." },
+    "Why": {
+      "NoOne": "None of your people sit here", "NoSkill": "{person} doesn't have {skill}", "Broken": "It's broken", "NotOwner": "You don't own the vehicle: the GM fires its guns", "NoToken": "It has no token on this scene",
+      "Compendium": "Import them into the world first."
+    },
+    "Reason": {
+      "noGM": "No GM is online. Try again when one is.", "timeout": "The GM's client didn't answer in time. Try again.", "notAllowed": "You may not do that. Ask the GM.", "notYours": "That isn't one of your people or things.",
+      "notVehicle": "That isn't a vehicle.", "notManaged": "The older vehicle sheet module still runs this vehicle. Turn that module off and convert it first.", "noSeat": "There's no such seat.", "full": "There's no room. Pick another seat.",
+      "locked": "The GM has locked this vehicle's crew.", "tooFar": "Too far away. Move your token closer.", "sameSeat": "Already in that seat.", "notAboard": "They aren't aboard.", "wrongSeat": "That belongs to another seat.",
+      "seatDoesNotFire": "That seat can't fire guns. Change its settings or pick another.", "notMounted": "That gun isn't mounted.", "noAmmo": "Not enough rounds loaded. Reload first.", "noSkill": "{person} doesn't have the Skill {skill}.",
+      "destroyed": "It's destroyed or broken. Repair it first.", "cancelled": "Cancelled.", "vetoed": "Something else stopped that.", "oldModuleActive": "Turn the older vehicle sheet module off before converting.",
+      "refused": "The GM said no.", "badRequest": "That can't be done.", "error": "Something went wrong. The console (F12) says what.", "coreItem": "Skills and roles can't be loaded as cargo.", "installed": "Uninstall that cyberware first."
+    },
+    "Templates": {
+      "Own": "This world's templates", "BuiltIn": "Built in", "None": "None yet. Save one from a seat on a vehicle's sheet.", "Rename": "Rename", "Delete": "Delete", "DeleteText": "Delete the template {name}? Seats made from it stay.",
+      "Export": "Export", "Import": "Import", "Show": "Show", "Hide": "Hide", "BadFile": "That file has no Neon Vehicles seat templates in it.", "Imported": "Imported {n} templates.", "Saved": "Saved {name} as a template."
+    },
+    "Convert": {
+      "OnSheet": "This vehicle holds an older sheet's data. The first change converts it.", "Convert": "Convert", "DryRun": "Dry run", "Later": "Not now", "Never": "Don't ask again", "Undo": "Undo", "UndoAll": "Undo all",
+      "Found": "Vehicles from an older sheet: {n}", "What": "Their seats, guns, glass, crew and settings are copied. The old data stays as it is, except that the old module's effects on seated people are switched off. A dry run writes nothing.",
+      "NothingLeft": "No vehicle is waiting to be converted.", "TurnOff": "Turn the older vehicle sheet module off to convert. A dry run works either way.", "Report": "Report", "ReportDry": "Dry run", "Nothing": "Nothing to do.",
+      "Line": "seats {seats}, guns {guns}, upgrades {upgrades}, crew {crew}", "Stray": "Take full access from {user}, who isn't aboard", "Revoke": "Take access from those ticked", "Templates": "Seat templates copied: {n}", "Done": "Converted",
+      "UndoText": "Vehicles to put back: {n}. Changes made to them since are lost.", "Already": "Already converted", "NotOld": "Holds no old data", "Rideable": "Its Rideable support has no counterpart in this version.",
+      "Clash": "The older vehicle sheet module is on again. It may put its effects back on the crew of: {names}. Turn it off, or undo the conversion.",
+      "Warn": {
+        "statText": "{seat}: couldn't read the stat changes \"{text}\"", "bothLinks": "{seat}: both MOVE links were on. Kept: crew uses the vehicle's MOVE", "gone": "{seat}: someone in it no longer exists ({uuid})", "twice": "{seat}: {person} was in more than one seat",
+        "elsewhere": "{seat}: {person} is already in {vehicle}, and stays there", "over": "{seat}: {crew} people in {places} places", "gunSeat": "{weapon}: its seat is gone, so it's stowed"
+      }
+    },
+    "Settings": {
+      "seatAssignment": { "Name": "Players taking seats", "Hint": "What a player may do with their own characters. Leaving, and moving between seats of a vehicle they're in, is always theirs unless the crew is locked.", "ask": "Ask the GM", "free": "At once, if there's room", "gm": "Only the GM seats people" },
+      "crewAccess": { "Name": "Access lent by seats", "Hint": "Seats that drive, fire or move the token lend ownership of the vehicle while seated, and it goes back on leaving. Foundry can't lend half an ownership: such a player could edit the vehicle by other means.", "standard": "Owner for drivers and gunners, Observer for the rest", "observe": "Observer for everyone aboard", "off": "Seats change nothing" },
+      "crewChat": { "Name": "Chat line when crew change", "Hint": "Hidden crew are never named to the table.", "off": "Off", "gm": "To the GM", "all": "To everyone" },
+      "reachToBoard": { "Name": "Reach to board", "Hint": "How near a player's token must be to get in, in the scene's units. 0: don't check." },
+      "templates": { "Name": "Seat templates", "Label": "Seat templates", "Hint": "Seats to add to any vehicle: rename, hide, export and import." },
+      "convertMenu": { "Name": "Convert old vehicles", "Label": "Convert old vehicles", "Hint": "Copy vehicles made with an older vehicle sheet into Neon Vehicles, see the report, or undo it." }
+    }
+  }
+}

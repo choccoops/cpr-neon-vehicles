@@ -1,0 +1,33 @@
+<section class="nveh-panel tab {{tab.cssClass}}" data-tab="weapons" data-group="primary" role="tabpanel" data-drop="stow">
+  {{#unless blank}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Weapons.Mounted"}}{{#if gunCount}} <span class="nveh-count">{{gunCount.n}}/{{gunCount.max}}</span>{{/if}}</h3>
+  {{#if gunCount.over}}<p class="nveh-note nveh-warn">{{localize "NEONVEHICLES.Weapons.TooMany"}}</p>{{/if}}
+  {{#if driverFires}}<p class="nveh-note">{{localize "NEONVEHICLES.Weapons.DriverFires" seat=driverFires}}</p>{{/if}}
+  {{#each guns}}{{> "modules/cpr-neon-vehicles/templates/gun.hbs"}}{{else}}<p class="nveh-dim">{{localize "NEONVEHICLES.Weapons.None"}}</p>{{/each}}
+  <p class="nveh-dim">{{localize "NEONVEHICLES.Weapons.ReloadRule"}}</p>
+  {{#if stowed.length}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Weapons.Stowed"}}</h3>
+  {{#each stowed}}
+  <div class="nveh-item" data-item-id="{{id}}" data-drag="item" {{#if ../canLoad}}draggable="true"{{/if}}>
+    <img src="{{img}}" alt="" class="nveh-icon"><a data-action="openItem" data-item-id="{{id}}" tabindex="0" role="button">{{name}}</a>
+    <span class="nveh-spacer"></span>
+    {{#if setup}}<label><span class="nveh-sr">{{localize "NEONVEHICLES.Gun.MountedTo"}}</span><select name="nveh-stowed-{{id}}" data-field="mount" data-item-id="{{id}}">
+      <option value="">{{localize "NEONVEHICLES.Gun.Stowed"}}</option>{{#each seats}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>{{/if}}
+  </div>
+  {{/each}}{{/if}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Plating.Title"}}</h3>
+  {{#each plating}}
+  <div class="nveh-item{{#if fitted}} nveh-on{{/if}}" data-item-id="{{id}}" data-drag="item" {{#if ../canLoad}}draggable="true"{{/if}}>
+    <img src="{{img}}" alt="" class="nveh-icon"><a data-action="openItem" data-item-id="{{id}}" tabindex="0" role="button">{{name}}</a>
+    <span class="nveh-tag">{{localize "NEONVEHICLES.Sp"}} {{now}}/{{sp}}</span>
+    {{#if fitted}}<span class="nveh-tag">{{localize "NEONVEHICLES.Plating.Fitted"}}</span>{{/if}}
+    <span class="nveh-spacer"></span>
+    {{#if ../setup}}
+    <button type="button" class="nveh-icon-btn" data-action="ablate" data-item-id="{{id}}" data-by="1" aria-label="{{localize "NEONVEHICLES.Action.Ablate" item=name}}" data-tooltip="{{localize "NEONVEHICLES.Action.Ablate" item=name}}"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+    <button type="button" class="nveh-icon-btn" data-action="ablate" data-item-id="{{id}}" data-by="-1" aria-label="{{localize "NEONVEHICLES.Action.Restore" item=name}}" data-tooltip="{{localize "NEONVEHICLES.Action.Restore" item=name}}"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+    <button type="button" class="nveh-btn" data-action="plating" data-item-id="{{id}}" data-on="{{#if fitted}}0{{else}}1{{/if}}">{{#if fitted}}{{localize "NEONVEHICLES.Action.Stow"}}{{else}}{{localize "NEONVEHICLES.Action.Fit"}}{{/if}}</button>
+    {{/if}}
+  </div>
+  {{else}}<p class="nveh-dim">{{localize "NEONVEHICLES.Plating.None"}}</p>{{/each}}
+  {{/unless}}
+</section>

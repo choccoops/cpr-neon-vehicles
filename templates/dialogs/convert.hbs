@@ -1,0 +1,27 @@
+<div class="nveh-form nveh-scroll">
+  {{#if waiting}}<p><b>{{localize "NEONVEHICLES.Convert.Found" n=waiting}}</b></p><p>{{localize "NEONVEHICLES.Convert.What"}}</p>
+  {{else}}<p>{{localize "NEONVEHICLES.Convert.NothingLeft"}}</p>{{/if}}
+  {{#if blocked}}<p class="nveh-note nveh-warn">{{localize "NEONVEHICLES.Convert.TurnOff"}}</p>{{/if}}
+  <div class="nveh-row">
+    <button type="button" class="nveh-btn" data-action="dryRun" {{#unless waiting}}disabled{{/unless}}>{{localize "NEONVEHICLES.Convert.DryRun"}}</button>
+    <button type="button" class="nveh-btn nveh-go" data-action="convert" {{#unless waiting}}disabled{{/unless}} {{#if blocked}}disabled{{/if}}>{{localize "NEONVEHICLES.Convert.Convert"}}</button>
+    {{#if waiting}}<button type="button" class="nveh-btn" data-action="later">{{localize "NEONVEHICLES.Convert.Later"}}</button><button type="button" class="nveh-btn" data-action="never">{{localize "NEONVEHICLES.Convert.Never"}}</button>{{/if}}
+  </div>
+  {{#if report}}
+  <h3 class="nveh-kicker">{{#if dry}}{{localize "NEONVEHICLES.Convert.ReportDry"}}{{else}}{{localize "NEONVEHICLES.Convert.Report"}}{{/if}}</h3>
+  {{#if report.nothing}}<p>{{localize "NEONVEHICLES.Convert.Nothing"}}</p>{{/if}}
+  {{#each report.converted}}<div class="nveh-entry"><b>{{name}}</b> <span class="nveh-dim">{{line}}</span>
+    {{#if warnings.length}}<ul class="nveh-list">{{#each warnings}}<li class="nveh-warn">{{this}}</li>{{/each}}</ul>{{/if}}
+    {{#each strays}}<label class="nveh-check"><input type="checkbox" name="stray" value="{{id}}" data-vehicle="{{vehicle}}" {{#if @root.dry}}disabled{{/if}}> {{localize "NEONVEHICLES.Convert.Stray" user=name}}</label>{{/each}}</div>{{/each}}
+  {{#if report.hasStrays}}<button type="button" class="nveh-btn" data-action="revoke">{{localize "NEONVEHICLES.Convert.Revoke"}}</button>{{/if}}
+  {{#each report.skipped}}<p class="nveh-dim">{{name}}: {{reason}}</p>{{/each}}
+  {{#each report.failed}}<p class="nveh-warn">{{name}}: {{error}}</p>{{/each}}
+  {{#if report.templates}}<p>{{localize "NEONVEHICLES.Convert.Templates" n=report.templates}}</p>{{/if}}
+  {{#each report.settings}}<p class="nveh-dim">{{this}}</p>{{/each}}
+  {{/if}}
+  {{#if done.length}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Convert.Done"}}</h3>
+  {{#each done}}<div class="nveh-item"><span class="nveh-gun-text">{{name}}</span><span class="nveh-spacer"></span><button type="button" class="nveh-btn" data-action="undo" data-uuid="{{uuid}}">{{localize "NEONVEHICLES.Convert.Undo"}}</button></div>{{/each}}
+  <button type="button" class="nveh-btn" data-action="undoAll">{{localize "NEONVEHICLES.Convert.UndoAll"}}</button>
+  {{/if}}
+</div>

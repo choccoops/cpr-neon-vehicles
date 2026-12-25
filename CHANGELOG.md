@@ -1,0 +1,19 @@
+# Changelog
+
+## 1.0.1
+
+- SP shows on vehicles whose armor was never fitted from a sheet, such as Neon Hub's armored rides.
+- Upgrades loaded or converted without being mounted are marked as not mounted, so other modules don't count them.
+- On a vehicle with a weapon mount where only the driver's seat fires, guns go to the driver's seat and the driver fires them. The Weapons tab says so.
+
+## 1.0.0
+
+First release, for Foundry V13 and Cyberpunk RED - CORE 0.93.
+
+- Vehicle sheet with crew, weapons, cargo, upgrades, condition and description.
+- Seats with places, Skills, stat changes, MOVE and REF links and bulletproof glass. Seat templates.
+- Access lent by seats and returned on leaving. Players ask the GM, get in at once, or are seated by the GM.
+- Skill rolls and weapon attacks from a seat, with the person's own Skill and LUCK.
+- ACPA suits, repairs, and 17 vehicle classes to start from.
+- Conversion of older vehicle data, with a dry run, a report and undo.
+- An API and hooks for other modules.

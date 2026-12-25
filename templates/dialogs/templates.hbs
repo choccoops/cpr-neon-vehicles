@@ -1,0 +1,11 @@
+<div class="nveh-form nveh-scroll">
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Templates.Own"}}</h3>
+  {{#each own}}<div class="nveh-item"><span class="nveh-gun-text">{{name}} <span class="nveh-dim">{{kind}} · {{places}}</span></span><span class="nveh-spacer"></span>
+    <button type="button" class="nveh-btn" data-action="rename" data-id="{{id}}">{{localize "NEONVEHICLES.Templates.Rename"}}</button>
+    <button type="button" class="nveh-icon-btn" data-action="remove" data-id="{{id}}" aria-label="{{localize "NEONVEHICLES.Templates.Delete"}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></div>
+  {{else}}<p class="nveh-dim">{{localize "NEONVEHICLES.Templates.None"}}</p>{{/each}}
+  <div class="nveh-row"><button type="button" class="nveh-btn" data-action="exportAll" {{#unless own.length}}disabled{{/unless}}>{{localize "NEONVEHICLES.Templates.Export"}}</button><button type="button" class="nveh-btn" data-action="importFile">{{localize "NEONVEHICLES.Templates.Import"}}</button></div>
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.Templates.BuiltIn"}}</h3>
+  {{#each builtIn}}<div class="nveh-item"><span class="nveh-gun-text">{{name}} <span class="nveh-dim">{{kind}} · {{places}}</span></span><span class="nveh-spacer"></span>
+    <button type="button" class="nveh-btn" data-action="toggle" data-id="{{id}}" aria-pressed="{{#if hidden}}true{{else}}false{{/if}}">{{#if hidden}}{{localize "NEONVEHICLES.Templates.Show"}}{{else}}{{localize "NEONVEHICLES.Templates.Hide"}}{{/if}}</button></div>{{/each}}
+</div>

@@ -1,0 +1,26 @@
+<div class="nveh-form nveh-scroll">
+  {{#if templates}}<label>{{localize "NEONVEHICLES.Editor.Template"}}<select name="template"><option value="">{{localize "NEONVEHICLES.Editor.NoTemplate"}}</option>{{#each templates}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>{{/if}}
+  <label>{{localize "NEONVEHICLES.Field.Name"}}<input type="text" name="name" value="{{d.name}}" maxlength="80" required></label>
+  <label>{{localize "NEONVEHICLES.Editor.Kind"}}<select name="kind">{{#each kinds}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  <label>{{localize "NEONVEHICLES.Editor.Places"}}<input type="number" name="places" min="1" value="{{d.places}}"></label>
+  <fieldset><legend>{{localize "NEONVEHICLES.Editor.May"}}</legend>
+    <label class="nveh-check"><input type="checkbox" name="drives" {{#if d.drives}}checked{{/if}}> {{localize "NEONVEHICLES.Editor.Drives"}}</label>
+    <label class="nveh-check"><input type="checkbox" name="fires" {{#if d.fires}}checked{{/if}}> {{localize "NEONVEHICLES.Editor.Fires"}}</label>
+    <label class="nveh-check"><input type="checkbox" name="movesToken" {{#if d.movesToken}}checked{{/if}}> {{localize "NEONVEHICLES.Editor.MovesToken"}}</label>
+  </fieldset>
+  <label>{{localize "NEONVEHICLES.Editor.Skills"}}<input type="text" name="skills" value="{{skills}}"></label>
+  <fieldset><legend>{{localize "NEONVEHICLES.Editor.Stats"}}</legend>
+    {{#each rows}}<div class="nveh-row">
+      <select name="stat{{i}}" aria-label="{{localize "NEONVEHICLES.Editor.Stat"}}">{{#each stats}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <select name="how{{i}}" aria-label="{{localize "NEONVEHICLES.Editor.How"}}">{{#each hows}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <input type="number" name="value{{i}}" value="{{value}}" aria-label="{{localize "NEONVEHICLES.Editor.Value"}}">
+      <button type="button" class="nveh-icon-btn" data-action="removeRow" data-row="{{i}}" aria-label="{{localize "NEONVEHICLES.Editor.RemoveRow"}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+    </div>{{/each}}
+    <button type="button" class="nveh-btn" data-action="addRow"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{localize "NEONVEHICLES.Editor.AddRow"}}</button>
+  </fieldset>
+  <label>{{localize "NEONVEHICLES.Editor.Move"}}<select name="move">{{#each moves}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  <label class="nveh-check"><input type="checkbox" name="ref" {{#if d.links.ref}}checked{{/if}}> {{localize "NEONVEHICLES.Link.ref"}}</label>
+  <label>{{localize "NEONVEHICLES.Glass.Title"}}<select name="glass">{{#each sizes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  <label>{{localize "NEONVEHICLES.Editor.GlassMax"}}<input type="number" name="glassMax" min="0" value="{{d.glass.max}}"></label>
+  <footer class="nveh-row"><button type="submit" class="nveh-btn nveh-go">{{localize "NEONVEHICLES.Action.Save"}}</button><button type="button" class="nveh-btn" data-action="cancel">{{localize "NEONVEHICLES.Action.Cancel"}}</button></footer>
+</div>

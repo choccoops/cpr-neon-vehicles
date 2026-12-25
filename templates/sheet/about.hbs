@@ -1,0 +1,21 @@
+<section class="nveh-panel tab {{tab.cssClass}}" data-tab="about" data-group="primary" role="tabpanel" data-drop="stow">
+  {{#unless blank}}
+  {{#if setup}}
+  <div class="nveh-form">
+    <label>{{localize "NEONVEHICLES.About.Model"}}<input type="text" name="nveh-alias" data-field="alias" value="{{model}}"></label>
+    <label>{{localize "NEONVEHICLES.About.Kind"}}<select name="nveh-kind" data-field="kind">{{#each kinds}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    <label>{{localize "NEONVEHICLES.About.Speed"}}<input type="text" name="nveh-speed" data-field="speed" value="{{speed}}" placeholder="100 mph"></label>
+    {{#if isGM}}
+    <label class="nveh-check"><input type="checkbox" name="nveh-lock" data-field="crewLocked" {{#if crewLocked}}checked{{/if}}> {{localize "NEONVEHICLES.About.Lock"}}</label>
+    {{#if asks}}<label class="nveh-check"><input type="checkbox" name="nveh-always" data-field="always" {{#if always}}checked{{/if}}> {{localize "NEONVEHICLES.About.Always"}}</label>{{/if}}
+    {{/if}}
+  </div>
+  {{else}}<p><b>{{model}}</b></p>{{/if}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.About.Description"}}</h3>
+  {{#if setup}}<prose-mirror name="system.information.description" data-field="description" value="{{info.description}}" data-document-uuid="{{uuid}}" toggled compact>{{{description}}}</prose-mirror>{{else}}<div class="nveh-prose">{{{description}}}</div>{{/if}}
+  <h3 class="nveh-kicker">{{localize "NEONVEHICLES.About.Notes"}}</h3>
+  {{#if setup}}<prose-mirror name="system.information.notes" data-field="notes" value="{{info.notes}}" data-document-uuid="{{uuid}}" toggled compact>{{{notes}}}</prose-mirror>
+  <p class="nveh-dim">{{localize "NEONVEHICLES.About.NotesHint"}}</p>{{else}}<div class="nveh-prose">{{{notes}}}</div>{{/if}}
+  {{#if isGM}}{{#if managed}}<div class="nveh-row"><button type="button" class="nveh-btn" data-action="release">{{localize "NEONVEHICLES.Action.Release"}}</button></div>{{/if}}{{/if}}
+  {{/unless}}
+</section>

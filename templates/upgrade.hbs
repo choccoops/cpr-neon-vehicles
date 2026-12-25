@@ -1,0 +1,9 @@
+<div class="nveh-item{{#if on}} nveh-on{{/if}}" data-item-id="{{id}}" data-drag="item" {{#if setup}}draggable="true"{{/if}}>
+  <img src="{{img}}" alt="" class="nveh-icon">
+  <div class="nveh-gun-text"><a data-action="openItem" data-item-id="{{id}}" tabindex="0" role="button">{{name}}</a>
+    <span class="nveh-dim">{{type}}{{#if slots}} · {{localize "NEONVEHICLES.Upgrades.Slots" used=slots.used max=slots.max}}{{/if}}</span>
+    {{#if text}}<span class="nveh-text">{{text}}</span>{{/if}}</div>
+  <span class="nveh-spacer"></span>
+  {{#if setup}}<label class="nveh-check"><input type="checkbox" name="nveh-fitted-{{id}}" data-field="fitted" data-item-id="{{id}}" {{#if on}}checked{{/if}}> {{#if chrome}}{{localize "NEONVEHICLES.Upgrades.Installed"}}{{else}}{{localize "NEONVEHICLES.Upgrades.MountedSwitch"}}{{/if}}</label>
+  {{else if on}}<span class="nveh-tag">{{localize "NEONVEHICLES.Upgrades.MountedSwitch"}}</span>{{/if}}
+</div>

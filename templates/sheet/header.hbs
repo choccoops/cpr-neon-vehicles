@@ -1,0 +1,48 @@
+<header class="nveh-header">
+  <img class="nveh-portrait" src="{{img}}" alt="{{name}}" {{#if setup}}data-action="portrait" tabindex="0" role="button" aria-label="{{localize "NEONVEHICLES.Action.Portrait"}}"{{/if}}>
+  <div class="nveh-title">
+    {{#if setup}}
+    <input class="nveh-name" type="text" name="nveh-name" data-field="name" value="{{name}}" aria-label="{{localize "NEONVEHICLES.Field.Name"}}">
+    {{else}}<h2 class="nveh-name">{{name}}</h2>{{/if}}
+    {{#if blank}}
+    <p class="nveh-sub">{{localize "NEONVEHICLES.Blank.Kicker"}}</p>
+    {{else}}
+    <p class="nveh-sub"><i class="{{kindIcon}}" aria-hidden="true"></i> {{kindLabel}}{{#if speed}} · {{speed}}{{/if}}{{#if control}} · {{control}}{{/if}}</p>
+    <p class="nveh-sub"><i class="fa-solid fa-dharmachakra" aria-hidden="true"></i> {{#if driver}}{{localize "NEONVEHICLES.Header.Driver" name=driver}}{{else}}{{localize "NEONVEHICLES.Header.NoDriver"}}{{/if}}{{#if crewLocked}} · <i class="fa-solid fa-lock" aria-hidden="true"></i> {{localize "NEONVEHICLES.Header.Locked"}}{{/if}}</p>
+    {{/if}}
+  </div>
+  {{#unless blank}}
+  <div class="nveh-stats">
+    <div class="nveh-stat nveh-sdp nveh-level-{{level}}">
+      <span class="nveh-label">{{pool}}</span>
+      <span class="nveh-value">
+        {{#if setup}}<input type="text" inputmode="numeric" name="nveh-sdp" data-field="sdp" value="{{sdp.value}}" aria-label="{{localize "NEONVEHICLES.Field.PoolNow" pool=pool}}" data-tooltip="{{localize "NEONVEHICLES.Field.TypedHint"}}">{{else}}{{sdp.value}}{{/if}}
+        <span>/</span>
+        {{#if setup}}<input type="text" inputmode="numeric" name="nveh-sdp-max" data-field="sdpMax" value="{{sdp.max}}" aria-label="{{localize "NEONVEHICLES.Field.PoolMax" pool=pool}}">{{else}}{{sdp.max}}{{/if}}
+      </span>
+      <span class="nveh-bar" role="img" aria-label="{{sdp.value}}/{{sdp.max}}"><span style="width: {{sdp.pct}}%"></span></span>
+      <span class="nveh-state">{{levelLabel}}</span>
+    </div>
+    <div class="nveh-stat"><span class="nveh-label">{{localize "NEONVEHICLES.Sp"}}</span><span class="nveh-value">{{sp.value}}/{{sp.max}}</span>
+      {{#if headSp}}<span class="nveh-state">{{localize "NEONVEHICLES.HeadSp"}} {{headSp.value}}/{{headSp.max}}</span>{{/if}}</div>
+    <div class="nveh-stat"><span class="nveh-label">{{localize "NEONVEHICLES.Move"}}</span>
+      <span class="nveh-value"{{#if moveChanged}} data-tooltip="{{localize "NEONVEHICLES.Field.Changed" stored=storedMove}}"{{/if}}>{{#if setup}}<input type="text" inputmode="numeric" name="nveh-move" data-field="move" value="{{move}}" aria-label="{{localize "NEONVEHICLES.Move"}}">{{else}}{{move}}{{/if}}</span>
+      {{#if moveChanged}}<span class="nveh-state">{{localize "NEONVEHICLES.Field.Stored" stored=storedMove}}</span>{{/if}}</div>
+  </div>
+  <div class="nveh-acting">
+    {{#if many}}
+    <label>{{localize "NEONVEHICLES.Header.ActingAs"}}
+      <select name="nveh-act" data-field="act">
+        {{#if isGM}}<option value="">{{localize "NEONVEHICLES.Header.FirstInSeat"}}</option>{{/if}}
+        {{#each people}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+    </label>
+    {{else if acting}}<span>{{localize "NEONVEHICLES.Header.ActingAs"}} <b>{{acting}}</b></span>
+    {{else}}<span class="nveh-dim" data-tooltip="{{localize "NEONVEHICLES.Why.NoOne"}}">{{localize "NEONVEHICLES.Header.NotAboard"}}</span>{{/if}}
+    {{#if canCenter}}<button type="button" class="nveh-btn" data-action="center"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> {{localize "NEONVEHICLES.Action.Center"}}</button>{{/if}}
+  </div>
+  {{/unless}}
+  {{#if blocked}}<p class="nveh-note nveh-warn"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{localize "NEONVEHICLES.Reason.notManaged"}}</p>{{/if}}
+  {{#if canConvert}}<p class="nveh-note">{{localize "NEONVEHICLES.Convert.OnSheet"}} <button type="button" class="nveh-btn" data-action="convert">{{localize "NEONVEHICLES.Convert.Convert"}}</button></p>{{/if}}
+  {{#if loan}}<p class="nveh-note">{{localize "NEONVEHICLES.Header.OnLoan"}}</p>{{/if}}
+</header>

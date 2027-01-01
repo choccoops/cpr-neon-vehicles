@@ -10,9 +10,10 @@ export const oldModuleOn = () => moduleActive(OLD_ID);
 
 /**
  * An unlinked token shows its world actor's data until its own differs, and the world actor's crew
- * aren't sitting in the token too: they only count once the token has a record of its own.
+ * aren't sitting in the token too: they only count once the token has seats of its own. (Foundry keeps
+ * only what differs, so a token can have, say, its own speed and still show its world actor's seats.)
  */
-const borrowed = (actor) => actor.isToken === true && !actor.token?.delta?._source?.flags?.[MODULE_ID]?.vehicle;
+export const borrowed = (actor) => actor.isToken === true && !actor.token?.delta?._source?.flags?.[MODULE_ID]?.vehicle?.seats;
 
 /** @returns {{ vehicle: object, legacy: boolean, items?: object[] }|null} */
 export function read(actor) {

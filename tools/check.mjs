@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { stoppableArrows } from "./stoppable.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 let failed = 0;
@@ -66,6 +67,7 @@ for (const f of scripts) {
   // Method definitions of ours may share a name with an old global.
   const text = source.get(f).replace(/^\s+(renderTemplate|get TextEditor)\(.*\{$/gm, "");
   for (const [re, why] of GONE) if (re.test(text)) fail(`${rel(f)}: ${re.source}: ${why}`);
+  for (const { line, hook } of stoppableArrows(source.get(f))) fail(`${rel(f)}:${line}: a ${hook} handler without braces can stop the hook for everyone: add braces`);
   if (!f.endsWith(path.join("rules", "legacy.js")) && /mmuton/i.test(source.get(f))) fail(`${rel(f)}: names the older module: only rules/legacy.js may`);
 }
 

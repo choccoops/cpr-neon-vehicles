@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Switching a mounted gun to Autofire puts the autofire range table on the vehicle's token, and switching back puts the normal one back. The switch was written where nothing read it, so the ruler kept showing single-fire DVs.
+- Checked against Foundry 13.351's and Cyberpunk RED 0.93.3's own code.
+
 ## 1.0.1
 
 - SP shows on vehicles whose armor was never fitted from a sheet, such as Neon Hub's armored rides.

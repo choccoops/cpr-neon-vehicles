@@ -2,11 +2,11 @@
   "id": "cpr-neon-vehicles",
   "title": "Neon Vehicles",
   "description": "Vehicles, crews and ACPA suits for the Cyberpunk RED - CORE system: seats that lend exactly the access they need, guns fired with the gunner's own Skill, plating, bulletproof glass, cargo and repairs.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "authors": [{ "name": "choccoops" }],
   "compatibility": { "minimum": "13", "verified": "13" },
   "relationships": {
-    "systems": [{ "id": "cyberpunk-red-core", "type": "system", "compatibility": { "minimum": "0.93.0", "verified": "0.93.2" } }],
+    "systems": [{ "id": "cyberpunk-red-core", "type": "system", "compatibility": { "minimum": "0.93.0", "verified": "0.93.3" } }],
     "recommends": [
       { "id": "cpr-neon-combat-manager", "type": "module", "reason": "Vehicle chases, glass as cover, and hiding who is aboard." },
       { "id": "cpr-neon-at-home", "type": "module", "reason": "Cargo weight and gear condition." },

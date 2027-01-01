@@ -151,12 +151,14 @@ export const Rolls = {
     const was = vehicle.flags?.[SYSTEM_ID]?.[modeKey(item.id)] ?? "attack";
     if (was === mode) return;
     const token = this.tokenOf(vehicle);
-    const table = item.system.dvTable || token?.flags?.cprDvTable;
+    const table = item.system.dvTable || token?.flags?.[SYSTEM_ID]?.cprDvTable?.name;
     if (token && typeof table === "string" && table && (mode === "autofire" || was === "autofire")) {
       const plain = table.replace(" (Autofire)", "");
       const tables = (await this.dvTables()) ?? [];
       const auto = tables.find((t) => t.name.includes(plain) && t.name.includes("Autofire"));
-      if (auto) await token.update({ "flags.cprDvTable": mode === "autofire" ? auto.name : plain });
+      const next = mode === "autofire" ? auto : auto && tables.find((t) => t.name === plain);
+      // The ruler reads the whole table from the token, so Cyberpunk RED's own function writes it.
+      if (next) await Bridge.utils.SetDvTable({ document: token }, next.name);
     }
     await vehicle.update({ [`flags.${SYSTEM_ID}.${mode === "attack" ? `-=${modeKey(item.id)}` : modeKey(item.id)}`]: mode === "attack" ? null : mode });
   },

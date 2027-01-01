@@ -4,6 +4,7 @@
  * One client at a time: `as(user)` says which.
  */
 import { readFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 export const lang = JSON.parse(readFileSync(new URL("../../lang/en.json", import.meta.url), "utf8"));
@@ -204,6 +205,41 @@ export class Actor extends Doc {
   }
 }
 
+/**
+ * An unlinked token's own actor: the world actor's data with the token's delta over it. As in Foundry,
+ * an update of the actor stores only what differs from what it shows; one of the token is stored as given.
+ */
+class TokenActor extends Actor {
+  isToken = true;
+  constructor(token) {
+    super(token.baseActor.toObject());
+    this.token = token;
+    this.parent = token;
+    this.refresh();
+  }
+  refresh() {
+    if (this.token) this._source = merge(this.token.baseActor.toObject(), this.token.delta._source);
+    super.refresh();
+  }
+  apply(changes) {
+    const x = differing(this._source, expand(changes));
+    writes.push({ uuid: this.uuid, changes });
+    merge(this.token.delta._source, x);
+    this.refresh();
+    return x;
+  }
+}
+function differing(was, changes) {
+  const out = {};
+  for (const [k, v] of Object.entries(changes)) {
+    if (isObj(v) && isObj(was?.[k])) {
+      const inner = differing(was[k], v);
+      if (Object.keys(inner).length) out[k] = inner;
+    } else if (!isDeepStrictEqual(was?.[k], v)) out[k] = v;
+  }
+  return out;
+}
+
 export function install({ gmOnline = true, oldModule = false } = {}) {
   const hooks = new Map();
   globalThis.Hooks = {
@@ -252,7 +288,7 @@ export function install({ gmOnline = true, oldModule = false } = {}) {
   globalThis.ui = { notifications: { warn: (m) => world.warned.push(m), info: (m) => world.told.push(m), error: (m) => world.warned.push(m) } };
   globalThis.ChatMessage = { create: async (d) => world.said.push(d), getSpeaker: ({ actor }) => ({ alias: actor?.name, actor: actor?.id }) };
   globalThis.CONST = { TOKEN_DISPLAY_MODES: { OWNER_HOVER: 20, HOVER: 30 }, TOKEN_DISPOSITIONS: { NEUTRAL: 0 } };
-  globalThis.fromUuidSync = (uuid) => (/^Actor\.\w+$/.test(uuid) ? actors.get(uuid.split(".")[1]) ?? null : null);
+  globalThis.fromUuidSync = (uuid) => (/^Actor\.\w+$/.test(uuid) ? actors.get(uuid.split(".")[1]) ?? null : [...game.scenes].flatMap((s) => s.tokens).find((t) => t.actor.uuid === uuid)?.actor ?? null);
   globalThis.Actor = { implementation: { createDocuments: async (list) => list.map((d) => {
     const a = new Actor(d);
     actors.set(a.id, a);
@@ -272,6 +308,24 @@ export function install({ gmOnline = true, oldModule = false } = {}) {
       const a = new Actor(data);
       actors.set(a.id, a);
       return a;
+    },
+    /** An unlinked token of a world actor, on a scene of its own. */
+    token(baseActor) {
+      const id = nextId();
+      const token = {
+        id, uuid: `Scene.${id}.Token.${id}`, documentName: "Token", actorLink: false, actorId: baseActor.id, baseActor, delta: { _source: {} },
+        async update(changes) {
+          await null;
+          writes.push({ uuid: this.uuid, changes });
+          merge(this.delta._source, changes.delta);
+          this.actor.refresh();
+          Hooks.callAll("updateToken", this, changes, {}, game.user.id);
+          return this;
+        }
+      };
+      token.actor = new TokenActor(token);
+      game.scenes.set(id, { id, tokens: [token] });
+      return token;
     },
     vehicle(data = {}) {
       return this.add({

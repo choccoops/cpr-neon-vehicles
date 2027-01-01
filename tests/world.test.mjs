@@ -71,6 +71,46 @@ test("a seat in another vehicle leaves the first, effects and access with it", a
   assert.equal(v2.ownership.p1, 2);
 });
 
+test("an unlinked token of a crewed vehicle takes its world actor's crew into the same seats", async () => {
+  for (const actorLink of [true, false]) {
+    start();
+    Watch.start();
+    const v = w.vehicle();
+    const p = w.person("Ann", "p1", { prototypeToken: { actorLink } });
+    await api.seat(p, v, "wheel");
+    const t = w.token(v);
+    assert.equal(api.driver(t), null);
+    const r = await api.seat(p, t, "wheel");
+    assert.deepEqual([r.ok, r.seat, r.from], [true, "wheel", { vehicle: v.uuid, seat: "wheel" }]);
+    assert.equal(api.driver(t), p);
+    assert.equal(api.driver(v), null);
+    await settleDown();
+    assert.deepEqual([api.driver(t), api.driver(v)], [p, null]);
+  }
+});
+
+test("a generic mook keeps their seats in other vehicles when they get into a token", async () => {
+  const [v, other] = [w.vehicle(), w.vehicle()];
+  const p = w.person("Ganger", null, { prototypeToken: { actorLink: false } });
+  await api.seat(p, other, "wheel");
+  const r = await api.seat(p, w.token(v), "wheel");
+  assert.deepEqual([r.ok, r.from], [true, null]);
+  assert.equal(api.driver(other), p);
+});
+
+test("any write gives an unlinked token seats of its own, the same as its world actor's or not", async () => {
+  for (const write of [(t) => api.updateSeat(t, "side", { name: "Passenger Seat" }), (t) => Ops.handle("record", { vehicle: t.actor.uuid, patch: { speed: "90 mph" } }, game.user)]) {
+    const v = w.vehicle();
+    await api.updateSeat(v, "side", { name: "Passenger Seat" }); // stored in full, as any vehicle written once is
+    const t = w.token(v);
+    assert.equal((await write(t)).ok, true);
+    assert.equal(t.delta._source.flags[ID].vehicle.seats.length, 3);
+    await api.seat(w.person("Ann", "p1"), v, "wheel");
+    t.actor.refresh();
+    assert.equal(api.driver(t), null);
+  }
+});
+
 test("asking the GM: allow, refuse, always allow", async () => {
   w.stored.seatAssignment = "ask";
   const v = w.vehicle();

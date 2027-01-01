@@ -10,7 +10,7 @@ import { isFittedPlating } from "./rules/aboard.js";
 import { KINDS } from "./rules/kinds.js";
 import { ok } from "./rules/reasons.js";
 import { actorOf, amActiveGM, esc, fail, L, report, spoken } from "./util.js";
-import { concealed, crewLockedFor, findSeat, unseen, flagsOf, guns, isGeneric, isManaged, isVehicle, oldModuleOn, read, sdpOf, vehicles } from "./store.js";
+import { borrowed, concealed, crewLockedFor, findSeat, unseen, flagsOf, guns, isGeneric, isManaged, isVehicle, oldModuleOn, read, sdpOf, vehicles } from "./store.js";
 
 /**
  * Everything that writes seats, access and effects. Runs on the active GM's client only: `handle`
@@ -179,6 +179,9 @@ export const Ops = {
     const after = repairVehicle(record);
     const s = this.settled(actor, after.seats, fresh.flatMap((u) => this.ownersOf(u)));
     await actor.update({ ...extra, [`flags.${MODULE_ID}.vehicle`]: after, ...this.accessPatch(actor, s) });
+    // Seats the same as the world actor's aren't stored by that: Foundry compares with what the token shows.
+    // Written through the token they're compared with the token's own data, and kept.
+    if (borrowed(actor)) await actor.token.update({ delta: { flags: { [MODULE_ID]: { vehicle: after } } } });
     await this.checkOwnership(actor, s.ownership);
     const here = new Set(everyone(after.seats).map((p) => p.uuid));
     await Effects.sync(actor, after, everyone(before.seats).map((p) => p.uuid).filter((u) => !here.has(u)));
@@ -216,8 +219,9 @@ export const Ops = {
     if (!v.ok) return v;
     const placed = place(v.record.seats, person.uuid, seat, { overfill });
     if (!placed.ok) return placed;
-    // One seat in one vehicle, except a generic mook, who stands for many.
-    const others = placed.from || isGeneric(person) ? [] : [...vehicles()].filter((o) => o !== v.actor && seatOf(read(o).vehicle?.seats ?? [], person.uuid));
+    // One seat in one vehicle, except a generic mook, who stands for many: they only leave the world actor this token is of.
+    const world = v.actor.isToken ? v.actor.token.baseActor : null;
+    const others = placed.from ? [] : [...vehicles()].filter((o) => o !== v.actor && (o === world || !isGeneric(person)) && seatOf(read(o).vehicle?.seats ?? [], person.uuid));
     const from = placed.from ? { vehicle: v.actor.uuid, seat: placed.from } : others.length ? { vehicle: others[0].uuid, seat: seatOf(read(others[0]).vehicle.seats, person.uuid).id } : null;
     if (Hooks.call(`${MODULE_ID}.preSeat`, v.actor, { person: person.uuid, seat: placed.seat, from, userId: sender.id }) === false) return fail("vetoed");
     for (const o of others) {

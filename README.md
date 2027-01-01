@@ -29,7 +29,7 @@ Any mook or character can become a vehicle: choose the Neon Vehicles sheet for i
 
 A GM must be online for players to get in and out: their client makes the changes.
 
-A driver has full access to the vehicle while seated. The sheet offers them only what crew should do, but Foundry can't lend half an ownership, so they could edit the vehicle by other means. If that matters at your table, choose Observer for everyone.
+Drivers and gunners have full access to the vehicle while seated. The sheet offers them only what crew should do, and a gunner can't drag the token, but Foundry can't lend half an ownership, so they could edit the vehicle by other means. If that matters at your table, choose Observer for everyone.
 
 ## Vehicles from an older vehicle sheet
 

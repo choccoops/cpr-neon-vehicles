@@ -2,7 +2,7 @@
   {{#if blank}}
   <div class="nveh-blank">
     <p>{{localize "NEONVEHICLES.Blank.Text"}}</p>
-    {{#if canAdopt}}<button type="button" class="nveh-btn nveh-go" data-action="adopt">{{localize "NEONVEHICLES.Blank.Adopt"}}</button>{{/if}}
+    {{#if canAdopt}}<button type="button" class="nveh-btn nveh-go" data-action="adopt">{{localize "NEONVEHICLES.Blank.Adopt"}}</button>{{else}}<p>{{localize "NEONVEHICLES.Blank.Player"}}</p>{{/if}}
   </div>
   {{else}}
   {{#if setup}}
@@ -63,7 +63,7 @@
     {{#if canGlass}}<div class="nveh-row nveh-glass">
       <span class="nveh-label">{{localize "NEONVEHICLES.Glass.Label"}}</span>
       <button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="damage">{{localize "NEONVEHICLES.Action.GlassDamage"}}</button>
-      <button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="repair">{{localize "NEONVEHICLES.Action.GlassRepair"}}</button>
+      {{#if canMend}}<button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="repair">{{localize "NEONVEHICLES.Action.GlassRepair"}}</button>{{/if}}
     </div>{{/if}}
   </article>
   {{/each}}

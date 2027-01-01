@@ -108,7 +108,7 @@ export function buildContext(actor, { user = game.user, chosen = null, search = 
       }),
       gunRows: allGuns.filter((g) => g.seat === s.id || (g.builtIn && s.id === (seats.find((x) => x.fires)?.id))).map((g) => gunRow(actor, g, person?.actor ?? null, s.fires, down, setup, seats)),
       glassText: s.glass.fitted ? `${s.glass.hp}/${s.glass.max}` : null, glassBroken: s.glass.fitted && s.glass.hp <= 0, glassPct: pct(s.glass.hp, s.glass.max),
-      canGlass: managed && s.glass.fitted && (user.isGM || owner),
+      canGlass: managed && s.glass.fitted && (user.isGM || owner), canMend: !loan,
       changes: [
         ...s.stats.map((x) => `${x.stat.toUpperCase()} ${x.how === "add" ? signed(x.value) : L(`How.${x.how}Short`, { value: x.value })}`),
         ...(s.links.move !== "none" ? [L(`Link.${s.links.move}`)] : []), ...(s.links.ref ? [L("Link.ref")] : [])
@@ -157,7 +157,7 @@ export function buildContext(actor, { user = game.user, chosen = null, search = 
     cargo: loose.map((g) => ({ label: typeLabel(g.type), items: g.items.map((i) => ({ id: i.id, name: i.name, img: i.img, amount: i.system?.amount ?? null, counted: Number.isFinite(i.system?.amount), stack: Number(i.system?.amount) > 1, use: i.type === "drug" })) })),
     cargoCount: countItems(sorted.cargo), noMatch: !!search && !loose.length,
     weight: uses ? { ...weight, pct: pct(weight.current, weight.max), label: L(`Weight.${["ok", "heavy", "over"].includes(weight.status) ? weight.status : "ok"}`) } : null,
-    glass: seats.map((s) => ({ id: s.id, name: s.name, ...s.glass, size: glassSize(s.glass), pct: pct(s.glass.hp, s.glass.max), broken: s.glass.fitted && s.glass.hp <= 0, can: managed && s.glass.fitted && (user.isGM || owner), options: ["off", "thin", "thick", "custom"].map((o) => ({ id: o, label: L(`Glass.${o}`), selected: glassSize(s.glass) === o })) })),
+    glass: seats.map((s) => ({ id: s.id, name: s.name, ...s.glass, size: glassSize(s.glass), pct: pct(s.glass.hp, s.glass.max), broken: s.glass.fitted && s.glass.hp <= 0, can: managed && s.glass.fitted && (user.isGM || owner), canMend: !loan, options: ["off", "thin", "thick", "custom"].map((o) => ({ id: o, label: L(`Glass.${o}`), selected: glassSize(s.glass) === o })) })),
     weak: hasWeakPoints(kind), covers, control: controlSkill(kind) ? skillName(controlSkill(kind)) : null,
     repair: { ...(job ?? {}), needed: !!job, time: job ? L(`Repair.Time.${job.time}`) : null, skill: tech ? skillName(tech) : null, skillId: tech, person: mechanic?.name ?? null, off: !mechanic || !tech || Rolls.baseOf(mechanic, tech) === null, base: mechanic && tech ? Rolls.baseOf(mechanic, tech) : null },
     injuries: sorted.injuries.map((i) => ({ id: i.id, name: i.name, img: i.img })),

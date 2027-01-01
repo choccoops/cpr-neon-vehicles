@@ -2,7 +2,8 @@
 export const REASONS = [
   "noGM", "timeout", "notAllowed", "notYours", "notVehicle", "notManaged", "noSeat", "full", "locked", "tooFar",
   "sameSeat", "notAboard", "wrongSeat", "seatDoesNotFire", "notMounted", "noAmmo", "noSkill", "destroyed",
-  "cancelled", "vetoed", "oldModuleActive", "refused", "badRequest", "error", "coreItem", "installed"
+  "cancelled", "vetoed", "oldModuleActive", "refused", "badRequest", "error", "coreItem", "installed",
+  "gmLeft", "asking", "occupied"
 ];
 
 export const ok = (details = {}) => ({ ok: true, ...details });

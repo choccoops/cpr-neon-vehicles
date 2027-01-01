@@ -9,6 +9,7 @@ import { Settings } from "./settings.js";
 import { Socket } from "./socket.js";
 import { Watch } from "./watch.js";
 import { isVehicle, read } from "./store.js";
+import { mayDrive } from "./access.js";
 import { amActiveGM, L, report, tell } from "./util.js";
 import { ConvertApp } from "./apps/convert-app.js";
 import { TemplatesApp } from "./apps/templates-app.js";
@@ -63,13 +64,21 @@ const aboardChanged = (actor) => redraw((app) => app.actor !== actor && read(app
 Hooks.on("updateActor", aboardChanged);
 for (const hook of ["createItem", "updateItem", "deleteItem"]) Hooks.on(hook, (item) => item.type === "skill" && item.parent && aboardChanged(item.parent));
 
+// A gunner owns the vehicle while seated, as far as Foundry knows, but isn't the one driving it.
+Hooks.on("preMoveToken", (token) => {
+  if (!isVehicle(token.actor) || mayDrive(game.user, token.actor)) return true;
+  ui.notifications.warn(L("Why.NotDriving"));
+  return false;
+});
+
 /* ------------------------------------------ */
 /*  Ways in                                   */
 /* ------------------------------------------ */
 
 // Choosing our sheet for an actor makes it a vehicle: with one Driver's Seat, or its old seats.
-Hooks.on("updateActor", (actor, changes) => {
-  if (!amActiveGM() || changes?.flags?.core?.sheetClass !== SHEET_CLASS || read(actor)) return;
+Hooks.on("updateActor", (actor, changes, options, userId) => {
+  // Making a vehicle is the GM's: a player trying the sheet on their own character changes only the sheet.
+  if (!amActiveGM() || !game.users.get(userId)?.isGM || changes?.flags?.core?.sheetClass !== SHEET_CLASS || read(actor)) return;
   Ops.handle("adopt", { vehicle: actor.uuid }, game.user).then(tell);
 });
 

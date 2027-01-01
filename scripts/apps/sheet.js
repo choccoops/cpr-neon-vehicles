@@ -94,6 +94,15 @@ export class VehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return !game.user.isGM && !this.actor.testUserPermission(game.user, "OBSERVER");
   }
 
+  /** Getting out can take the right to see the sheet along: it closes, instead of staying as it was with a warning at every change. */
+  _canRender(options) {
+    if (this.rendered && !this.isVisible) {
+      this.close();
+      return false;
+    }
+    return super._canRender(options);
+  }
+
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
     const all = Object.keys(this.constructor.PARTS);
@@ -297,6 +306,11 @@ export class VehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const el = event.target.closest?.("[data-drag]");
     if (!el || !event.dataTransfer) return;
     event.stopPropagation();
+    // Browsers let any picture be dragged, and a person's sheet would take a copy of an item that stays here.
+    if (el.getAttribute("draggable") !== "true") {
+      event.preventDefault();
+      return;
+    }
     let data = null;
     if (el.dataset.drag === "seat") data = { type: "NeonVehicleSeat", vehicle: this.actor.uuid, seat: el.dataset.seat };
     else if (el.dataset.drag === "crew") data = { type: "Actor", uuid: el.dataset.uuid, neonVehicle: this.actor.uuid };

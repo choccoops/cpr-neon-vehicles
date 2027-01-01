@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- **Seating someone into an unlinked vehicle token sticks.** When the token's world vehicle already had that person in the
+  same seat, the seat was reported taken but the token stayed empty (and a chase found no driver). Any change to an
+  unlinked token now gives it its own seats, and the person leaves the world vehicle's seat as they take the token's.
+
 ## 1.0.3
 
 Checked from a player's seat.

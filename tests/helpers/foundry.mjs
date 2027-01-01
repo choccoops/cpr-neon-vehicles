@@ -1,5 +1,5 @@
 /**
- * A stand-in for the parts of Foundry V13 and Cyberpunk RED 0.93.2 this module touches: documents
+ * A stand-in for the parts of Foundry V13 and Cyberpunk RED 0.93.3 this module touches: documents
  * with dotted updates and "-=" keys, embedded items and effects, ownership, hooks, settings.
  * One client at a time: `as(user)` says which.
  */

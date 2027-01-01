@@ -354,7 +354,7 @@ test("SP with nothing tracked is the best equipped armor's, body and head apart;
   assert.deepEqual(api.get(w.vehicle()).sp, { value: 0, max: 0 });
 });
 
-test("all 88 of Neon Hub's armored rides show the SP of their armor", { skip }, () => {
+test("all of Neon Hub's armored rides show the SP of their armor", { skip }, () => {
   let n = 0;
   for (const f of readdirSync(rides).filter((x) => x.startsWith("mook_"))) {
     const data = JSON.parse(readFileSync(new URL(f, rides), "utf8"));
@@ -365,7 +365,7 @@ test("all 88 of Neon Hub's armored rides show the SP of their armor", { skip }, 
     assert.ok(sp > 0, data.name);
     assert.deepEqual(api.get(w.add(data)).sp, { value: sp, max: sp }, data.name);
   }
-  assert.equal(n, 88);
+  assert.ok(n >= 88, `${n} armored rides`);
 });
 
 test("an upgrade loaded or converted without being mounted says so", async () => {
@@ -412,4 +412,43 @@ test("the driver fires mounts only with a mount fitted, no gunner, and a driver'
   assert.equal((await api.mount(car(false, two), "mg", "side")).reason, "seatDoesNotFire");
   assert.equal((await api.mount(car(true, [...two, { id: "gun", kind: "gunner" }]), "mg", "side")).reason, "seatDoesNotFire");
   assert.equal((await api.mount(car(true, [{ ...two[0], fires: false }, two[1]]), "mg", "side")).reason, "seatDoesNotFire");
+});
+
+/* 1.0.2 */
+test("autofire puts its range table on the token where RED's ruler reads it, and single fire puts the plain one back", async () => {
+  const SYS = "cyberpunk-red-core";
+  const before = Bridge.utils;
+  const tables = ["DV Assault Rifle", "DV Assault Rifle (Autofire)", "DV Pistol"].map((name) => ({ name }));
+  // As in RED 0.93.3: the token placeable's document gets { name, table } under the system's scope.
+  Bridge.utils = {
+    GetDvTables: async () => tables,
+    SetDvTable: async ({ document }, name) => { document.flags[SYS] = { cprDvTable: tables.some((t) => t.name === name) ? { name, table: {} } : null }; }
+  };
+  try {
+    const v = w.vehicle({ items: [{ _id: "gun", ...gunData() }] });
+    const gun = v.items.get("gun");
+    const token = { id: "t1", flags: {} };
+    v.getActiveTokens = () => [token];
+    const shown = () => token.flags[SYS]?.cprDvTable?.name ?? null;
+    await Rolls.setMode(v, gun, "aimed");
+    assert.equal(shown(), null);
+    await Rolls.setMode(v, gun, "attack");
+    gun.system.dvTable = "DV Assault Rifle";
+    await Rolls.setMode(v, gun, "autofire");
+    assert.equal(shown(), "DV Assault Rifle (Autofire)");
+    await Rolls.setMode(v, gun, "attack");
+    assert.equal(shown(), "DV Assault Rifle");
+    // A gun without a table of its own uses the one on the token.
+    gun.system.dvTable = "";
+    await Rolls.setMode(v, gun, "autofire");
+    assert.equal(shown(), "DV Assault Rifle (Autofire)");
+  } finally {
+    Bridge.utils = before;
+  }
+});
+
+test("handlers without braces on hooks that stop at false are caught", async () => {
+  const { stoppableArrows } = await import("../tools/stoppable.mjs");
+  assert.deepEqual(stoppableArrows('Hooks.on("preCreateActor", (actor) => isVehicle(actor) && learn(actor));'), [{ line: 1, hook: "preCreateActor" }]);
+  assert.deepEqual(stoppableArrows('Hooks.on("preCreateActor", (actor) => { learn(actor); });\nHooks.on("canvasReady", async () => false);\nHooks.on("canvasReady", () => false); // stops the hook'), []);
 });

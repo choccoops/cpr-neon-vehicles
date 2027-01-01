@@ -42,8 +42,9 @@ export const Watch = {
       });
     }
     for (const hook of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) {
-      Hooks.on(hook, (effect) => {
-        if (Effects.mark(effect)) return;
+      Hooks.on(hook, (effect, ...rest) => {
+        // Ours, written from here. Edited or deleted by someone else, it's put back.
+        if (Effects.mark(effect) && rest.at(-1) === game.user.id) return;
         const parent = effect.parent?.documentName === "Item" ? effect.parent.parent : effect.parent;
         if (parent?.documentName === "Actor") this.refresh(parent);
       });

@@ -10,7 +10,7 @@ import { isFittedPlating } from "./rules/aboard.js";
 import { KINDS } from "./rules/kinds.js";
 import { ok } from "./rules/reasons.js";
 import { actorOf, amActiveGM, esc, fail, L, report, spoken } from "./util.js";
-import { concealed, crewLockedFor, findSeat, flagsOf, guns, isGeneric, isManaged, isVehicle, oldModuleOn, read, sdpOf, vehicles } from "./store.js";
+import { concealed, crewLockedFor, findSeat, unseen, flagsOf, guns, isGeneric, isManaged, isVehicle, oldModuleOn, read, sdpOf, vehicles } from "./store.js";
 
 /**
  * Everything that writes seats, access and effects. Runs on the active GM's client only: `handle`
@@ -76,12 +76,13 @@ export const Ops = {
       locked: (r && locked(vehicle)) || (op === "seat" && !sameVehicle && locked(from?.vehicle)),
       assignment: Settings.get("seatAssignment"),
       always: Settings.get("alwaysAllow")?.[vehicle?.uuid] === true,
-      inReach: op !== "seat" || this.inReach(people[0], vehicle)
+      inReach: op !== "seat" || this.inReach(people[0], vehicle, sender)
     }));
   },
 
-  /** Is one of the person's tokens near enough to one of the vehicle's, in any scene? */
-  inReach(person, vehicle) {
+  /** Is one of the person's tokens near enough to one of the vehicle's, in any scene? Nobody reaches one that's hidden from them. */
+  inReach(person, vehicle, user) {
+    if (!user.isGM && !vehicle.testUserPermission(user, "LIMITED") && unseen(vehicle, user.viewedScene)) return false;
     const reach = Number(Settings.get("reachToBoard")) || 0;
     if (reach <= 0) return true;
     const isTokenOf = (t, actor) => (actor.isToken ? t.id === actor.token?.id : t.actorLink && t.actorId === actor.id);
@@ -96,7 +97,7 @@ export const Ops = {
   /** Ask the GM whether someone may get in. */
   async ask(args, sender) {
     const key = `${sender.id}|${args.person}`;
-    if (asking.has(key)) return fail("refused");
+    if (asking.has(key)) return fail("asking");
     asking.add(key);
     const person = actorOf(args.person);
     const vehicle = actorOf(args.vehicle);
@@ -193,9 +194,13 @@ export const Ops = {
   async say(key, person, actor, seat) {
     const mode = Settings.get("crewChat");
     if (mode === "off") return;
-    const name = mode === "all" && concealed(actor) ? L("Someone") : person.name;
-    const data = { content: `<p class="nveh-line">${esc(L(`Chat.${key}`, { person: name, vehicle: actor.name, seat: seat ?? "" }))}</p>`, speaker: { alias: actor.name } };
-    if (mode === "gm") data.whisper = game.users.filter((u) => u.isGM).map((u) => u.id);
+    // What's hidden on the map isn't announced to the table, and NPCs go by their token's name there.
+    const secret = [person, actor].some((a) => !a.hasPlayerOwner && unseen(a));
+    const all = mode === "all" && !secret;
+    const called = (a) => (all ? (a.isToken ? a.token?.name : a.prototypeToken?.name) || a.name : a.name);
+    const name = all && concealed(actor) ? L("Someone") : called(person);
+    const data = { content: `<p class="nveh-line">${esc(L(`Chat.${key}`, { person: name, vehicle: called(actor), seat: seat ?? "" }))}</p>`, speaker: { alias: called(actor) } };
+    if (!all) data.whisper = game.users.filter((u) => u.isGM).map((u) => u.id);
     await ChatMessage.create(data).catch((err) => report("chat", err));
   },
 
@@ -279,12 +284,17 @@ export const Ops = {
     return ok({ seat: done.seat });
   },
 
-  async _setSeats({ vehicle, seats }) {
+  async _setSeats({ vehicle, seats }, sender) {
     const v = await this.open(vehicle);
     if (!v.ok) return v;
     const list = guns(v.actor).map((g) => ({ id: g.id, seat: g.seat }));
     const done = layout(v.record.seats, seats, list, v.record.kind);
     if (!done.ok) return done;
+    // Taking a seat away puts its people out: for a player, only their own, and not past the GM's lock.
+    if (!sender.isGM && done.evicted.length) {
+      if (crewLockedFor(read(v.actor), v.actor)) return fail("locked");
+      if (done.evicted.some((u) => actorOf(u)?.testUserPermission(sender, "OWNER") === false)) return fail("occupied");
+    }
     await this.commit(v.actor, { ...v.record, seats: done.seats });
     if (done.unmounted.length) await v.actor.updateEmbeddedDocuments("Item", done.unmounted.map((_id) => ({ _id, [`flags.${MODULE_ID}.-=seat`]: null })));
     return ok({ seats: done.seats.map((s) => s.id), evicted: done.evicted, unmounted: done.unmounted });

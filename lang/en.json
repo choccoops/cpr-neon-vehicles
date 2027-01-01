@@ -24,7 +24,7 @@
       "Driver": "{name} is driving", "NoDriver": "Nobody is driving", "Locked": "Crew locked", "ActingAs": "Acting as", "FirstInSeat": "First person in each seat",
       "NotAboard": "None of your people are aboard", "OnLoan": "Your access comes from your seat. You can work your own place, its guns and the cargo; it all goes back when you get out."
     },
-    "Blank": { "Kicker": "Not a vehicle yet", "Text": "This actor has no seats. Making it a vehicle gives it a Driver's Seat to start from.", "Adopt": "Make it a vehicle" },
+    "Blank": { "Kicker": "Not a vehicle yet", "Text": "This actor has no seats. Making it a vehicle gives it a Driver's Seat to start from.", "Adopt": "Make it a vehicle", "Player": "Only the GM can do that. To get the usual sheet back, pick it under Configure Sheet in this window's menu." },
     "Field": {
       "Name": "Name", "PoolNow": "{pool} now", "PoolMax": "{pool} maximum", "TypedHint": "Type a number, or a change such as -12 or +5",
       "Changed": "An effect changes this. The stored value is {stored}, and that is what you edit.", "Stored": "stored {stored}"
@@ -90,12 +90,12 @@
     "New": { "Button": "New vehicle", "Title": "New vehicle", "Name": "New vehicle", "Class": "Class", "ClassLine": "{name}: SDP {sdp}, MOVE {move}, seats {seats}", "Hint": "Everything can be changed on its sheet.", "Create": "Create" },
     "GetIn": { "Button": "Get in…", "Title": "Get in {vehicle}", "Who": "Who gets in?", "Seat": "Which seat? Getting in is an Action.", "NoOne": "Select a token or set a character of yours first.", "Select": "Select the tokens to seat first." },
     "Overfill": { "Title": "The seat is full", "Text": "Put {person} in anyway? The seat will show as over capacity." },
-    "Ask": { "Title": "Someone wants to get in", "Text": "{user} asks: may {person} get in {vehicle}?", "TextSeat": "{user} asks: may {person} get in {vehicle} ({seat})?", "allow": "Allow", "always": "Always allow for this vehicle", "refuse": "Refuse" },
+    "Ask": { "Title": "Someone wants to get in", "Text": "{user} asks: may {person} get in {vehicle}?", "TextSeat": "{user} asks: may {person} get in {vehicle} ({seat})?", "allow": "Allow", "always": "Always allow for this vehicle", "refuse": "Refuse", "Sent": "The GM has been asked. Wait for the answer." },
     "Chat": { "In": "{person} gets in {vehicle} ({seat}).", "Out": "{person} gets out of {vehicle}.", "Moved": "{person} moves to {seat} in {vehicle}." },
     "Card": { "Line": "{vehicle}, {seat}" },
     "Effect": { "Lent": "From the crew", "Hint": "Put on by Neon Vehicles. Change the seat on the vehicle's sheet instead: this comes back when edited or deleted." },
     "Why": {
-      "NoOne": "None of your people sit here", "NoSkill": "{person} doesn't have {skill}", "Broken": "It's broken", "NotOwner": "You don't own the vehicle: the GM fires its guns", "NoToken": "It has no token on this scene",
+      "NoOne": "None of your people sit here", "NoSkill": "{person} doesn't have {skill}", "Broken": "It's broken", "NotOwner": "You don't own the vehicle: the GM fires its guns", "NoToken": "It has no token on this scene", "NotDriving": "You aren't driving. Take a seat that moves the vehicle first.",
       "Compendium": "Import them into the world first."
     },
     "Reason": {
@@ -104,7 +104,8 @@
       "locked": "The GM has locked this vehicle's crew.", "tooFar": "Too far away. Move your token closer.", "sameSeat": "Already in that seat.", "notAboard": "They aren't aboard.", "wrongSeat": "That belongs to another seat.",
       "seatDoesNotFire": "That seat can't fire guns. Change its settings or pick another.", "notMounted": "That gun isn't mounted.", "noAmmo": "Not enough rounds loaded. Reload first.", "noSkill": "{person} doesn't have the Skill {skill}.",
       "destroyed": "It's destroyed or broken. Repair it first.", "cancelled": "Cancelled.", "vetoed": "Something else stopped that.", "oldModuleActive": "Turn the older vehicle sheet module off before converting.",
-      "refused": "The GM said no.", "badRequest": "That can't be done.", "error": "Something went wrong. The console (F12) says what.", "coreItem": "Skills and roles can't be loaded as cargo.", "installed": "Uninstall that cyberware first."
+      "refused": "The GM said no.", "badRequest": "That can't be done.", "error": "Something went wrong. The console (F12) says what.", "coreItem": "Skills and roles can't be loaded as cargo.", "installed": "Uninstall that cyberware first.",
+      "gmLeft": "The GM left before answering. Look at the seats, then try again.", "asking": "The GM is still being asked. Wait for the answer.", "occupied": "Someone else's character sits there. They get out first, or the GM does it."
     },
     "Templates": {
       "Own": "This world's templates", "BuiltIn": "Built in", "None": "None yet. Save one from a seat on a vehicle's sheet.", "Rename": "Rename", "Delete": "Delete", "DeleteText": "Delete the template {name}? Seats made from it stay.",

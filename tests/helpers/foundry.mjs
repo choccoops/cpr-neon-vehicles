@@ -47,6 +47,11 @@ class Collection extends Map {
   }
 }
 
+/** As Foundry's server does: a user without ownership writes nothing. `apply` goes around it, for setting a scene. */
+function allowed(doc, what) {
+  if (!doc.isOwner) throw new Error(`User ${game.user.name} lacks permission to ${what} ${doc.documentName} [${doc.id}]`);
+}
+
 let n = 0;
 const nextId = () => `id${String(++n).padStart(14, "0")}`;
 /** Every write made, for "the dry run writes nothing". */
@@ -91,6 +96,7 @@ class Doc {
   }
   async update(changes, options = {}) {
     await null;
+    allowed(this, "update");
     const x = this.apply(changes, options);
     Hooks.callAll(`update${this.documentName}`, this, x, options, game.user.id);
     return this;
@@ -105,6 +111,9 @@ class Item extends Doc {
 }
 class Effect extends Doc {
   documentName = "ActiveEffect";
+  get isOwner() {
+    return this.parent ? this.parent.isOwner : game.user.isGM;
+  }
   get active() {
     return !this.disabled;
   }
@@ -127,6 +136,9 @@ export class Actor extends Doc {
   }
   get isOwner() {
     return this.testUserPermission(game.user, "OWNER");
+  }
+  get hasPlayerOwner() {
+    return game.users.some((u) => !u.isGM && this.testUserPermission(u, "OWNER"));
   }
   refresh() {
     super.refresh();
@@ -160,6 +172,7 @@ export class Actor extends Doc {
   }
   async createEmbeddedDocuments(type, list) {
     await null;
+    allowed(this, "create items on");
     const made = list.map((d) => this.add(type, d));
     writes.push({ uuid: this.uuid, create: type });
     this.refresh();
@@ -173,6 +186,7 @@ export class Actor extends Doc {
   }
   async deleteEmbeddedDocuments(type, ids) {
     await null;
+    allowed(this, "delete items from");
     const all = type === "Item" ? this.items : this.effects;
     writes.push({ uuid: this.uuid, remove: ids });
     for (const id of ids) {
@@ -207,7 +221,7 @@ export function install({ gmOnline = true, oldModule = false } = {}) {
   Object.defineProperty(users, "activeGM", { get: () => (world.gmOnline ? users.get("gm") : null) });
   const actors = new Collection();
   const stored = {};
-  const world = { gmOnline, users, actors, sent: [], said: [], warned: [], hooks, stored };
+  const world = { gmOnline, users, actors, sent: [], said: [], warned: [], told: [], hooks, stored };
   globalThis.game = {
     user: users.get("gm"), users, actors, scenes: new Collection(), system: { id: "cyberpunk-red-core" },
     modules: new Map([["mmutons-cyberpunk-red-vas", { active: oldModule }], ["cpr-neon-vehicles", { active: true }]]),
@@ -227,6 +241,7 @@ export function install({ gmOnline = true, oldModule = false } = {}) {
       storage: new Map(),
       get: (m, k) => structuredClone(stored[k]),
       set: async (m, k, v) => {
+        if (k !== "actAs" && !game.user.isGM) throw new Error(`User ${game.user.name} lacks permission to update Setting [${k}]`);
         writes.push({ setting: k });
         stored[k] = structuredClone(v);
       }
@@ -234,7 +249,7 @@ export function install({ gmOnline = true, oldModule = false } = {}) {
     socket: { on: (name, fn) => (world.onSocket = fn), emit: (name, msg) => world.sent.push(structuredClone(msg)) }
   };
   Object.assign(stored, { seatAssignment: "free", crewAccess: "standard", crewChat: "off", reachToBoard: 0, seatTemplates: { v: 1, list: [], hidden: [] }, converted: {}, alwaysAllow: {}, actAs: {} });
-  globalThis.ui = { notifications: { warn: (m) => world.warned.push(m), info() {}, error: (m) => world.warned.push(m) } };
+  globalThis.ui = { notifications: { warn: (m) => world.warned.push(m), info: (m) => world.told.push(m), error: (m) => world.warned.push(m) } };
   globalThis.ChatMessage = { create: async (d) => world.said.push(d), getSpeaker: ({ actor }) => ({ alias: actor?.name, actor: actor?.id }) };
   globalThis.CONST = { TOKEN_DISPLAY_MODES: { OWNER_HOVER: 20, HOVER: 30 }, TOKEN_DISPOSITIONS: { NEUTRAL: 0 } };
   globalThis.fromUuidSync = (uuid) => (/^Actor\.\w+$/.test(uuid) ? actors.get(uuid.split(".")[1]) ?? null : null);

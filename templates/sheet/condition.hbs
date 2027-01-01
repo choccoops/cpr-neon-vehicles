@@ -23,7 +23,7 @@
     {{#if @root.setup}}<label><span class="nveh-sr">{{localize "NEONVEHICLES.Glass.Size" seat=name}}</span><select name="nveh-glass-{{id}}" data-field="glassSize" data-seat="{{id}}">{{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
     {{#if fitted}}<input type="number" min="1" class="nveh-amount" name="nveh-glassmax-{{id}}" data-field="glassMax" data-seat="{{id}}" value="{{max}}" aria-label="{{localize "NEONVEHICLES.Glass.Max" seat=name}}">{{/if}}{{/if}}
     {{#if can}}<button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="damage">{{localize "NEONVEHICLES.Action.GlassDamage"}}</button>
-    <button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="repair">{{localize "NEONVEHICLES.Action.GlassRepair"}}</button>{{/if}}
+    {{#if canMend}}<button type="button" class="nveh-btn" data-action="glass" data-seat="{{id}}" data-by="repair">{{localize "NEONVEHICLES.Action.GlassRepair"}}</button>{{/if}}{{/if}}
   </div>{{/each}}
   <p class="nveh-dim">{{localize "NEONVEHICLES.Glass.Rule"}}</p>
 

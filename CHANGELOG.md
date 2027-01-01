@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.3
+
+Checked from a player's seat.
+
+- Items a player may only look at can't be dragged off the vehicle any more. Dragging the picture of one onto their own sheet gave them a copy.
+- A gunner, or a co-pilot while someone else is at the wheel, can no longer drag the vehicle's token. Their seat lends them the vehicle to fire its guns, not to drive it.
+- Players are told when the GM has been asked about a seat. Asking again before the answer says so, instead of "The GM said no".
+- If the GM goes offline before answering, the player hears at once.
+- Crew on loan can mark damage to glass, but mending it is for the vehicle's owner and the GM.
+- A player who owns a vehicle can't delete a seat someone else's character sits in, or an occupied one while the crew is locked.
+- Choosing the Neon Vehicles sheet makes an actor a vehicle only when the GM does it. A player trying it on their own character turned them into one.
+- A vehicle that's hidden from a player can't be boarded through a macro.
+- The chat line to everyone leaves out hidden NPCs and hidden vehicles (the GM still gets it), and uses NPCs' token names.
+- The vehicle's sheet closes when getting out takes away the right to see it. It stayed open and warned at every change.
+- The effect of a seat comes back when a player deletes it from their character, as its text says.
+
 ## 1.0.2
 
 - Switching a mounted gun to Autofire puts the autofire range table on the vehicle's token, and switching back puts the normal one back. The switch was written where nothing read it, so the ruler kept showing single-fire DVs.

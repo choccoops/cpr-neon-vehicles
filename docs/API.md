@@ -54,8 +54,8 @@ Asynchronous, from any client: what the user can't write goes to the active GM, 
 | `mount(vehicle, weapon, seat)`, `unmount(vehicle, weapon)` | `weapon`, `seat` |
 | `setFitted(vehicle, item, on)` | `item`, `on` |
 | `updateSeat(vehicle, seat, patch)` | `seat` |
-| `setSeats(vehicle, seats)` | `seats`, `evicted`, `unmounted`. Crew stay by seat id. |
-| `damageGlass(vehicle, seat, amount)`, `repairGlass(vehicle, seat, amount = Infinity)` | `before`, `after`, `max`, `broken` |
+| `setSeats(vehicle, seats)` | `seats`, `evicted`, `unmounted`. Crew stay by seat id. A player can't take away a seat someone else's character is in, or any occupied one while the crew is locked. |
+| `damageGlass(vehicle, seat, amount)`, `repairGlass(vehicle, seat, amount = Infinity)` | `before`, `after`, `max`, `broken`. Repairing: the owner or the GM, not crew on loan. |
 | `repair(vehicle, { sdp, plating, glass, injuries })` | What was restored. GM only. Injuries only when asked. |
 | `fire(person, weapon, { vehicle, mode, event })` | `roll`, `message`. Modes: `attack`, `aimed`, `autofire`, `suppressive`, `damage`. |
 | `rollSkill(person, skill, { vehicle, event })` | `roll`, `message` |
@@ -108,4 +108,4 @@ On every client after the change, unless noted. The first argument is the vehicl
 
 ## Reasons
 
-`noGM`, `timeout`, `notAllowed`, `notYours`, `notVehicle`, `notManaged`, `noSeat`, `full`, `locked`, `tooFar`, `sameSeat`, `notAboard`, `wrongSeat`, `seatDoesNotFire`, `notMounted`, `noAmmo`, `noSkill`, `destroyed`, `cancelled`, `vetoed`, `oldModuleActive`, `refused`, `badRequest`, `error`, and for loading cargo `coreItem` and `installed`.
+`noGM`, `timeout`, `notAllowed`, `notYours`, `notVehicle`, `notManaged`, `noSeat`, `full`, `locked`, `tooFar`, `sameSeat`, `notAboard`, `wrongSeat`, `seatDoesNotFire`, `notMounted`, `noAmmo`, `noSkill`, `destroyed`, `cancelled`, `vetoed`, `oldModuleActive`, `refused`, `badRequest`, `error`, `gmLeft` (the GM went offline before answering), `asking` (the GM hasn't answered about this person yet), `occupied` (someone else's character is in that seat), and for loading cargo `coreItem` and `installed`.

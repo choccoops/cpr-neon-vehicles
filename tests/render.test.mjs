@@ -26,6 +26,8 @@ class App {
     return [];
   }
   changeTab() {}
+  _canRender() {}
+  async _onFirstRender() {}
   render() {}
 }
 Object.assign(foundry.applications.api, { ApplicationV2: App, HandlebarsApplicationMixin: (Base) => class extends Base {} });
@@ -194,4 +196,66 @@ test("every template was drawn, and no text is missing", () => {
   assert.deepEqual([...compiled.keys()].filter((k) => !drawn.has(k) && !/(gun|upgrade)\.hbs$/.test(k)), []);
   assert.deepEqual([...unlocalised], []);
   assert.deepEqual([...missing], []);
+});
+
+test("crew on loan see no button to mend glass; the owner does", async () => {
+  const car = w.vehicle({ seats: [{ id: "wheel", name: "Wheel", kind: "driver", glass: { fitted: true, hp: 5, max: 15 } }] });
+  await car.update({ "ownership.p2": 3 });
+  await api.seat(w.person("Dee", "p1"), car, "wheel");
+  const mend = /data-action="glass"[^>]*data-by="repair"/;
+  const [crew, owner] = [await view(car, "p1"), await view(car, "p2")];
+  assert.match(crew, /data-action="glass"[^>]*data-by="damage"/);
+  assert.doesNotMatch(crew, mend);
+  assert.match(owner, mend);
+});
+
+test("choosing the sheet makes a vehicle for the GM, not for a player", async () => {
+  const sheetClass = "cpr-neon-vehicles.VehicleSheet";
+  for (const [by, made] of [["p1", false], ["gm", true]]) {
+    const actor = w.person("Cy", "p1");
+    Hooks.callAll("updateActor", actor, { flags: { core: { sheetClass } } }, {}, by);
+    await settleDown();
+    assert.equal(api.isVehicle(actor), made, by);
+    if (!made) assert.match(await view(actor, "p1"), /Only the GM can do that/);
+  }
+});
+
+test("a gunner can't drag the vehicle's token, a driver can", async () => {
+  const car = w.vehicle();
+  await api.seat(w.person("Gus", "p1"), car, "gun");
+  await api.seat(w.person("Di", "p2"), car, "wheel");
+  const moves = (id) => {
+    w.as(id);
+    const done = Hooks.call("preMoveToken", { actor: car }, {}, {});
+    w.as("gm");
+    return done;
+  };
+  assert.deepEqual([moves("p1"), moves("p2"), moves("gm")], [false, true, true]);
+  assert.match(w.warned.at(-1), /aren't driving/);
+});
+
+test("only what may be taken is dragged: a picture in a row that stays isn't", async () => {
+  const sheet = new VehicleSheet({ document: van });
+  const on = {};
+  sheet.element = { addEventListener: (type, fn) => (on[type] = fn) };
+  await sheet._onFirstRender({}, {});
+  const drag = (draggable) => {
+    let set = null;
+    let stopped = false;
+    const row = { dataset: { drag: "item", itemId: "med" }, getAttribute: () => draggable };
+    on.dragstart({ target: { closest: () => row }, dataTransfer: { setData: (type, text) => (set = text) }, stopPropagation() {}, preventDefault: () => (stopped = true) });
+    return [set !== null, stopped];
+  };
+  assert.deepEqual(drag("true"), [true, false]);
+  assert.deepEqual(drag(null), [false, true]);
+});
+
+test("the sheet closes when getting out takes the right to see it", () => {
+  const sheet = new VehicleSheet({ document: van });
+  let closed = 0;
+  Object.assign(sheet, { rendered: true, isVisible: true, close: () => closed++ });
+  assert.notEqual(sheet._canRender({}), false);
+  sheet.isVisible = false;
+  assert.equal(sheet._canRender({}), false);
+  assert.equal(closed, 1);
 });

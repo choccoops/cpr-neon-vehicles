@@ -97,7 +97,8 @@ export function authorize(op, args, who) {
       if (!who.ownsPerson) return no("notYours");
       return who.locked ? no("locked") : ok();
     case "glass":
-      return who.ownsVehicle ? ok() : no("notAllowed");
+      // Crew on loan write down a hit. Mending is for the owner and the GM: nobody rolls or pays for it here.
+      return who.ownsVehicle && !(who.onLoan && (args.amount === "-all" || args.amount < 0)) ? ok() : no("notAllowed");
     case "updateSeat":
     case "setSeats":
       return who.ownsVehicle && !who.onLoan ? ok() : no("notAllowed");

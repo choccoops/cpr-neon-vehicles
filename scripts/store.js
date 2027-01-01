@@ -114,6 +114,13 @@ export function* vehicles() {
   }
 }
 
+/** Has this actor tokens on the map (on one scene, when it's named), every one of them hidden? */
+export function unseen(actor, sceneId = null) {
+  const isTheirs = (t) => (actor.isToken ? t.id === actor.token?.id : t.actorLink && t.actorId === actor.id);
+  const tokens = [...game.scenes].filter((s) => !sceneId || s.id === sceneId).flatMap((s) => [...s.tokens].filter(isTheirs));
+  return tokens.length > 0 && tokens.every((t) => t.hidden);
+}
+
 /** Someone's place: the first vehicle they're found in. */
 export function findSeat(uuid, vehicle = null) {
   for (const v of vehicle ? [vehicle] : vehicles()) {

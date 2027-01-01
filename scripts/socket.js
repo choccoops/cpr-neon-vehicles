@@ -1,5 +1,5 @@
 import { SOCKET_NAME, TIMEOUT_MS, ASK_MS } from "./constants.js";
-import { amActiveGM, fail, report } from "./util.js";
+import { amActiveGM, fail, L, report } from "./util.js";
 
 /**
  * Requests to the active GM's client, and its answers.
@@ -14,6 +14,11 @@ export const Socket = {
   init(handler) {
     this.handler = handler;
     game.socket.on(SOCKET_NAME, (msg, senderId) => this.receive(msg, senderId).catch((err) => report("socket", err)));
+    // The GM who was asked is gone, and the question with them: say so now, not when the clock runs out.
+    Hooks.on("userConnected", (user, connected) => {
+      if (connected) return;
+      for (const waiting of [...this.pending.values()]) if (waiting.gm === user.id) waiting.done(fail("gmLeft"));
+    });
   },
 
   /** Run an operation on the active GM's client: this one, or by asking. Never rejects. */
@@ -29,7 +34,7 @@ export const Socket = {
         resolve(result);
       };
       const arm = (ms) => setTimeout(() => done(fail("timeout")), ms);
-      this.pending.set(id, { done, arm, timer: arm(TIMEOUT_MS) });
+      this.pending.set(id, { done, arm, op, gm: gm.id, timer: arm(TIMEOUT_MS) });
       game.socket.emit(SOCKET_NAME, { t: "req", id, op, args });
     });
   },
@@ -58,6 +63,7 @@ export const Socket = {
     if (msg.t === "wait") {
       clearTimeout(waiting.timer);
       waiting.timer = waiting.arm(ASK_MS + TIMEOUT_MS);
+      if (waiting.op === "seat") ui.notifications.info(L("Ask.Sent"));
     } else if (msg.t === "res") waiting.done(msg.result?.ok === true ? msg.result : fail(msg.result?.reason, msg.result?.data ?? null));
   }
 };
